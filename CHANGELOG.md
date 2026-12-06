@@ -1,0 +1,69 @@
+# Changelog — zahidchandio.com revamp
+
+## 2026-12-06 — SEO + multi-page revamp (PR-ready, NOT deployed)
+
+Base: `ZahidChandio/portfolio` @ `main` commit `2b9d269` (Dec 6, 2026).
+No push to `main`, no merge, no deploy was made. This package is a local
+copy for review; see `REVAMP-NOTES.md` for the approval / PR steps.
+
+### Added
+- 6 service pages: `/services/prototype-to-production/`,
+  `/services/auth-security-roles/`, `/services/payments-billing-stripe/`,
+  `/services/saas-multi-tenant-apps/`, `/services/api-crm-integrations/`,
+  `/services/portals-internal-tools/` — each with its own title, meta
+  description, OG/Twitter tags, canonical, BreadcrumbList + Service JSON-LD.
+- 3 case-study pages: `/work/optikpi-marketing-automation/`,
+  `/work/patient-scheduling-platform/`, `/work/mortgage-broker-portal/` —
+  each with its own title/meta/canonical and CreativeWork JSON-LD.
+- Hub pages `/services/` and `/work/` listing all 6 services / all 9 projects.
+- `profile.jpg` (460×460, 35 KB) + `profile.webp` (27 KB) in the hero,
+  with `<picture>`, `fetchpriority="high"`, width/height, and alt text
+  "Zahid Chandio, full-stack developer". Source: GitHub avatar
+  `https://avatars.githubusercontent.com/u/100179689?v=4` (a real photo —
+  see REVAMP-NOTES.md).
+- `vercel.json`: `cleanUrls: true`, `trailingSlash: false`, security
+  headers (nosniff, DENY framing, referrer + permissions policies),
+  1-day cache for `/assets/*` and images.
+- `404.html`: custom not-found page, `noindex`, same nav/footer.
+- Skip link, working mobile nav (toggle button, `aria-expanded`, closes
+  on link click / Escape), `:focus-visible` styles, `scroll-padding-top`
+  so focused/anchored content is not hidden under the sticky nav.
+
+### Changed
+- `index.html`: CSS/JS extracted to `assets/css/main.css` and
+  `assets/js/main.js` (no build step, no framework added); hero is now a
+  two-column layout with the photo; service cards link to their service
+  pages; the top 3 project cards link to their case studies; nav links
+  are absolute (`/services/`, `/work/`, `/#stack` …) so they work from
+  subpages; footer gains Services/Work links; Person JSON-LD gains
+  `image` (profile.jpg) and ProfilePage gains `dateModified: 2026-12-06`;
+  added `robots` meta, `og:site_name`/`og:locale`/`og:image:alt`,
+  `twitter:title`/`twitter:description`/`twitter:image:alt`,
+  `apple-touch-icon`.
+- `sitemap.xml`: 1 URL → 12 URLs (home + services hub + 6 services +
+  work hub + 3 case studies), all `lastmod 2026-12-06`. No `<priority>` /
+  `<changefreq>` (Google ignores them).
+- Home + OptiKPI meta descriptions trimmed to ~160 characters.
+
+### Deliberately NOT changed
+- Page title / H1: kept "Zahid Chandio — Full-Stack Developer |
+  Next.js, Supabase & Stripe". The v3 title ("Next.js Developer |
+  SaaS MVPs & AI Apps to Production | Supabase", 64 chars) is still
+  unapproved, with four capability yes/no's outstanding — it is an
+  approval option in REVAMP-NOTES.md, not applied.
+- Stats "47 projects delivered" / "$80K+ earned": kept exactly as-is.
+  They are unverified against Upwork (verified record: 35 ratings,
+  4.99/5, $32/hr, Top Rated Plus) — flagged for Zahid to confirm.
+- All project/service copy, stack lists, experience, certifications:
+  unchanged in wording; subpage text reuses homepage copy only.
+- No Cal.com / Google Form links added anywhere, and none on Upwork.
+- Visual identity unchanged: dark `#0f0e0c`, Fraunces/Inter/JetBrains
+  Mono, orange `#ff6a3d`.
+- No library, framework or build step introduced.
+
+### Fixed during validation
+- First CSS extraction grabbed the tiny `<noscript>` style block instead
+  of the main stylesheet, and the homepage `<noscript>` tag was left
+  malformed (`<noscript></head>`). Both fixed and re-validated: the full
+  original stylesheet (9,392 bytes + additions) is now in
+  `assets/css/main.css`, and the homepage noscript fallback is restored.
