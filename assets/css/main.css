@@ -239,15 +239,20 @@ section{padding:84px 0}
 .card-link:hover{color:var(--accent2)}
 .page-list{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 
-/* Mobile nav panel (≤900px) */
+/* Mobile nav panel (≤900px) — no-JS fallback first (Codex review, PR #3):
+   the toggle is inert without JS, so it stays hidden and the links show as
+   a stacked list. Only once JS runs (main.js adds html.js) do the links
+   collapse into the toggle panel. */
 @media (max-width:900px){
-.nav-toggle{display:inline-flex}
-nav[aria-label="Main navigation"] .wrap{gap:16px}
-nav[aria-label="Main navigation"] ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 20px 18px;box-shadow:var(--shadow-lg);margin-left:0}
-nav[aria-label="Main navigation"].nav-open ul{display:flex}
+nav[aria-label="Main navigation"] .wrap{gap:16px;flex-wrap:wrap;height:auto;min-height:72px;padding-top:14px;padding-bottom:14px}
+nav[aria-label="Main navigation"] ul{display:flex;flex-direction:column;gap:0;width:100%;order:3;background:transparent;border-bottom:none;padding:4px 0 0;margin-left:0}
 nav[aria-label="Main navigation"] ul a{display:block;padding:15px 12px;font-size:17px;border-radius:12px}
 nav[aria-label="Main navigation"] ul a.active,nav[aria-label="Main navigation"] ul a[aria-current="page"]{box-shadow:none;background:rgba(255,106,61,.14)}
 nav[aria-label="Main navigation"] .btn{margin-left:auto}
+html.js .nav-toggle{display:inline-flex}
+html.js nav[aria-label="Main navigation"] .wrap{flex-wrap:nowrap;height:72px;min-height:0;padding-top:0;padding-bottom:0}
+html.js nav[aria-label="Main navigation"] ul{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 20px 18px;box-shadow:var(--shadow-lg)}
+html.js nav[aria-label="Main navigation"].nav-open ul{display:flex}
 .hero-grid{grid-template-columns:1fr;gap:44px}
 .hero-photo{max-width:400px}
 .hero-photo:before{inset:10px -10px -10px 10px}

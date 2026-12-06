@@ -120,3 +120,28 @@ copy for review; see `REVAMP-NOTES.md` for the approval / PR steps.
   malformed (`<noscript></head>`). Both fixed and re-validated: the full
   original stylesheet (9,392 bytes + additions) is now in
   `assets/css/main.css`, and the homepage noscript fallback is restored.
+
+## 2026-12-06 — Codex review fixes (round 1, PR #3)
+
+Codex review 6210803626 (commit `c4527cd`, 13:11 UTC), 3 findings, all P2.
+Zahid asked for the loop to continue until Codex is happy.
+
+- **Fixed — trailing-slash routing (vercel.json):** `trailingSlash: false`
+  → `true`. All canonicals, sitemap entries and internal links already use
+  trailing slashes, so this one-line change makes Vercel serve those URLs
+  directly instead of 308-redirecting them to slashless paths (Vercel docs,
+  checked 6 Dec 2026). No HTML changes needed.
+- **Fixed — mobile nav without JavaScript (assets/css/main.css):** the
+  mobile links were hidden unconditionally and only shown by JS. Now the
+  links show as a stacked list by default and the toggle only appears once
+  JS runs (main.js adds `html.js`); with JS the panel behaves exactly as
+  before. Verified with a no-JS render (script removed) at 390px.
+- **Not a new finding on this PR — breadcrumb (already fixed):** the design
+  package already scopes the sticky nav to
+  `nav[aria-label="Main navigation"]`; the breadcrumb
+  (`nav.breadcrumb`) is not sticky. Codex flagged this only on PR #2.
+- **Open, not fixable via the GitHub connector — profile images:**
+  `profile.jpg` / `profile.webp` are still not on the branch (connector
+  accepts UTF-8 text only). Zahid must add them via web UI / local git
+  push before merging; the hero photo and nav logo will 404 until then.
+  Do NOT hotlink the avatar instead.
