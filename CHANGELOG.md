@@ -1,5 +1,26 @@
 # Changelog — zahidchandio.com revamp
 
+## 2026-12-06 — PR created
+
+- **Pull request:** https://github.com/ZahidChandio/portfolio/pull/2 —
+  "SEO revamp: multi-page services & case studies", branch
+  `revamp/seo-multi-page-2026-12-06` → `main`, head commit `27b633ab`
+  (plus a test-file cleanup commit; see below). **Not merged, not deployed.**
+- **Reviewer:** review request to @ZahidChandio failed — GitHub says
+  "Review cannot be requested from pull request author" (the PR is authored
+  as ZahidChandio via the GitHub App), so the PR body @-mentions
+  @ZahidChandio prominently at the top instead. Standing rule: every PR in
+  this repo must ask Zahid for review; see REVAMP-NOTES.md §7.
+- **Blocker before merging:** `profile.jpg` / `profile.webp` (and the 6
+  screenshot PNGs) could not be uploaded via the GitHub connector, which
+  only accepts UTF-8 text — `push-files` rejects binary ("snapshot file
+  `profile.jpg` is not UTF-8") and `create_or_update_file` stores base64
+  text instead of the image (verified with a test file, since deleted).
+  Add `profile.jpg` + `profile.webp` to the branch (GitHub web UI
+  drag-and-drop, or a local git push) before merging, or the hero photo
+  404s in the Vercel preview. Screenshots are in
+  `docs/pr-screenshots/` locally and attached in chat.
+
 ## 2026-12-06 — SEO + multi-page revamp (PR-ready, NOT deployed)
 
 Base: `ZahidChandio/portfolio` @ `main` commit `2b9d269` (Dec 6, 2026).
