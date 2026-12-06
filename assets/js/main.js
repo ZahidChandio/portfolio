@@ -15,15 +15,14 @@ if ('IntersectionObserver' in window) {
 const nav = document.querySelector('nav');
 const toggle = document.querySelector('.nav-toggle');
 if (nav && toggle) {
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('nav-open');
+  const setOpen = open => {
+    nav.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('nav-open'); toggle.setAttribute('aria-expanded', 'false');
-  }));
+  };
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('nav-open')));
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { nav.classList.remove('nav-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
+    if (e.key === 'Escape' && nav.classList.contains('nav-open')) { setOpen(false); toggle.focus(); }
   });
 }
