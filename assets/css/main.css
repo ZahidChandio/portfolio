@@ -131,9 +131,9 @@ h2 em{font-style:italic;font-weight:400;color:var(--accent)}
 #work .stack span,body.work-page .stack span{color:var(--paper-muted);background:var(--paper);border-color:var(--paper-line)}
 .role{font-size:13px;color:var(--dim);margin-top:10px}
 #work .role,body.work-page .role{color:var(--paper-dim)}
-#work .card-link{color:var(--accent-deep)}
-#work .card-link:hover{color:var(--accent)}
-#work .svc h3 a:hover,#work .proj h3 a:hover{border-color:var(--accent-deep)}
+#work .card-link,body.work-page .card-link{color:var(--accent-deep)}
+#work .card-link:hover,body.work-page .card-link:hover{color:var(--paper-ink)}
+#work .svc h3 a:hover,#work .proj h3 a:hover,body.work-page .proj h3 a:hover{border-color:var(--accent-deep)}
 
 /* ---------- Stack ---------- */
 .tech{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
