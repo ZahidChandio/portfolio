@@ -23,21 +23,44 @@
 <script type="application/ld+json">
 {
 "@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://www.zahidchandio.com/#website",
+"url": "https://www.zahidchandio.com/",
+"name": "Zahid Chandio",
+"inLanguage": "en"
+},
+{
+"@type": "ProfilePage",
+"@id": "https://www.zahidchandio.com/#profile",
+"url": "https://www.zahidchandio.com/",
+"name": "Zahid Chandio — Full-Stack Developer",
+"isPartOf": { "@id": "https://www.zahidchandio.com/#website" },
+"mainEntity": { "@id": "https://www.zahidchandio.com/#person" }
+},
+{
 "@type": "Person",
+"@id": "https://www.zahidchandio.com/#person",
 "name": "Zahid Chandio",
 "jobTitle": "Full-Stack Developer",
-"url": "https://www.zahidchandio.com",
+"description": "Full-stack developer who takes AI-built prototypes and SaaS MVPs to production with Next.js, React, Supabase and Stripe. Top Rated Plus on Upwork.",
+"url": "https://www.zahidchandio.com/",
 "email": "mailto:zahid@zahidchandio.com",
 "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
-"alumniOf": "National University of Sciences and Technology (NUST)",
-"knowsAbout": ["Next.js", "React", "Supabase", "TypeScript", "Stripe", "SaaS development"],
+"alumniOf": { "@type": "CollegeOrUniversity", "name": "National University of Sciences and Technology (NUST)" },
+"knowsAbout": ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Node.js", "NestJS", "SaaS development", "Row-level security"],
+"knowsLanguage": ["en", "ur"],
 "sameAs": [
 "https://github.com/ZahidChandio",
 "https://www.linkedin.com/in/zahid-chandio",
 "https://www.upwork.com/freelancers/~01db8e44a9898f2c71"
 ]
 }
+]
+}
 </script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <style>
 :root{
 --bg:#0f0e0c; --bg2:#171512; --card:#1c1a16; --line:#2c2924;
@@ -180,7 +203,7 @@ section{padding:80px 0}
 <body>
 <nav>
 <div class="wrap">
-<a href="#" class="logo">zahid<span>.</span></a>
+<a href="#" class="logo" aria-label="Zahid Chandio, home">zahid chandio<span>.</span></a>
 <ul>
 <li><a href="#services">Services</a></li>
 <li><a href="#work">Work</a></li>
@@ -270,7 +293,7 @@ section{padding:80px 0}
 <article class="proj big reveal">
 <div>
 <div class="tag">Marketing Automation SaaS · Core developer since 2024</div>
-<h3>OptikPI — multi-brand customer engagement platform</h3>
+<h3>OptiKPI — multi-brand customer engagement platform</h3>
 <p>As a core full-stack developer with 4,000+ commits, I've built and shipped features across a marketing automation SaaS used by multiple brands.</p>
 <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>MongoDB</span><span>BigQuery</span><span>Twilio</span><span>AWS</span></div>
 </div>
@@ -356,7 +379,8 @@ section{padding:80px 0}
 <h3 class="sub">Work</h3>
 <ul class="timeline">
 <li><div class="when">Now</div><div><h4>Full-Stack Web Developer · <span class="at">Upwork</span></h4><p>Top Rated Plus freelancer, 100% Job Success. SaaS, portals and AI-built apps taken to production.</p></div></li>
-<li><div class="when">2024 – now</div><div><h4>Senior Full-Stack Developer · <span class="at">OptikPI</span></h4><p>Core developer on a marketing automation SaaS (Next.js, TypeScript).</p></div></li>
+<li><div class="when">2024 – now</div><div><h4>Senior Full-Stack Developer · <span class="at">OptiKPI</span></h4><p>Core developer on a marketing automation SaaS (Next.js, TypeScript).</p></div></li>
+<li><div class="when">2026</div><div><h4>Open-source contributor · <span class="at">ApexCharts</span></h4><p>Multiple chart fixes shipped in <a href="https://github.com/apexcharts/apexcharts.js/releases" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">ApexCharts v5.4.0</a>, the JavaScript charting library.</p></div></li>
 <li><div class="when">2023</div><div><h4>Frontend Web Developer · <span class="at">Fullframe</span></h4><p>Built the React frontend for a platform serving film & TV professionals.</p></div></li>
 <li><div class="when">Earlier</div><div><h4>Backend Web Developer · <span class="at">Teknovation.io</span></h4><p>Backend web development and APIs.</p></div></li>
 </ul>
