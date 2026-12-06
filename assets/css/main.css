@@ -205,6 +205,8 @@ section{padding:84px 0}
 
 /* ---------- Design-refresh additions ---------- */
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+#work :focus-visible,body.work-page main :focus-visible{outline-color:var(--accent-deep)}
+body.work-page .contact :focus-visible{outline-color:var(--accent)}
 .skip-link{position:absolute;left:16px;top:-64px;z-index:100;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:12px 18px;border-radius:999px;transition:top .2s;box-shadow:var(--shadow-md)}
 .skip-link:focus{top:12px;color:var(--accent-ink)}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
