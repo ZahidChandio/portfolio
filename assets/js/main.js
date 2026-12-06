@@ -1,5 +1,8 @@
 // zahidchandio.com — tiny progressive enhancement, no framework.
 // Year, reveal-on-scroll, mobile nav. Nothing here is needed to read the page.
+// html.js gates the CSS that hides things (mobile nav panel, .reveal fade):
+// without JS the nav links stay visible and content stays visible.
+document.documentElement.classList.add('js');
 document.getElementById('y').textContent = new Date().getFullYear();
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => {

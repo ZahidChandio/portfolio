@@ -12,18 +12,18 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav[aria-label="Main navigation"]{position:sticky;top:0;z-index:50;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav[aria-label="Main navigation"] .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:-.02em}
 .logo span{color:var(--accent)}
-nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--muted)}
-nav ul a:hover{color:var(--ink)}
+nav[aria-label="Main navigation"] ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--muted)}
+nav[aria-label="Main navigation"] ul a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
 .btn-primary{background:var(--accent);color:#140b07}
 .btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
 .btn-ghost{border:1px solid var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--muted)}
-nav .btn{padding:9px 18px;font-size:14px}
+nav[aria-label="Main navigation"] .btn{padding:9px 18px;font-size:14px}
 /* hero */
 .hero{padding:110px 0 90px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-200px;top:-160px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,61,.22),transparent 65%);pointer-events:none}
@@ -110,7 +110,7 @@ h3.sub{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-sp
 .socials a:hover{color:var(--ink);border-color:var(--accent)}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--dim)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:900px){
 .stats .wrap{grid-template-columns:repeat(2,1fr)}
@@ -170,10 +170,16 @@ html{scroll-padding-top:84px}
 .card-link:hover{color:var(--accent2)}
 .page-list{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media (max-width:900px){
-.nav-toggle{display:inline-flex;align-items:center;justify-content:center}
-nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 28px 16px}
-nav.nav-open ul{display:flex}
-nav ul a{display:block;padding:14px 0;font-size:16px}
+/* No-JS fallback (Codex review, PR #2/#3): the toggle is inert without JS,
+   so it stays hidden and the links show as a stacked list. Only once JS
+   runs (main.js adds html.js) do the links collapse into the toggle panel. */
+nav[aria-label="Main navigation"] .wrap{flex-wrap:wrap;height:auto;min-height:64px;padding-top:10px;padding-bottom:10px}
+nav[aria-label="Main navigation"] ul{display:flex;flex-direction:column;gap:0;width:100%;order:3;background:transparent;border-bottom:none;padding:4px 0 0}
+nav[aria-label="Main navigation"] ul a{display:block;padding:14px 0;font-size:16px}
+html.js .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+html.js nav[aria-label="Main navigation"] .wrap{flex-wrap:nowrap;height:64px;min-height:0;padding-top:0;padding-bottom:0}
+html.js nav[aria-label="Main navigation"] ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 28px 16px}
+html.js nav[aria-label="Main navigation"].nav-open ul{display:flex}
 .hero-grid{grid-template-columns:1fr;gap:40px}
 .hero-photo{max-width:380px}
 .page-list{grid-template-columns:1fr}

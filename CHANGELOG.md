@@ -88,3 +88,27 @@ copy for review; see `REVAMP-NOTES.md` for the approval / PR steps.
   malformed (`<noscript></head>`). Both fixed and re-validated: the full
   original stylesheet (9,392 bytes + additions) is now in
   `assets/css/main.css`, and the homepage noscript fallback is restored.
+
+## 2026-12-06 — Codex review fixes (round 1, PR #2)
+
+Codex review 6210798970 (commit `b5eefdb`, 13:10 UTC), 3 findings, all P2.
+Same fixes as PR #3, backported so PR #2 is also review-clean if Zahid
+merges it instead of PR #3.
+
+- **Fixed — trailing-slash routing (vercel.json):** `trailingSlash: false`
+  → `true` (same reasoning as PR #3: canonicals/sitemap/links already
+  use trailing slashes).
+- **Fixed — breadcrumb sticky styling (assets/css/main.css):** the global
+  `nav{position:sticky...}` rule also applied to the breadcrumb `<nav>`.
+  All primary-nav rules are now scoped to
+  `nav[aria-label="Main navigation"]`; the breadcrumb keeps its own
+  non-sticky styles. (PR #3 already had this scoping.)
+- **Fixed — mobile nav without JavaScript (assets/css/main.css,
+  assets/js/main.js):** same no-JS fallback as PR #3 — links show as a
+  stacked list by default; the toggle only appears once JS runs
+  (main.js now adds `html.js`). Also gated the `.reveal` fade on
+  `html.js`, so a failed/blocked script can never leave content
+  invisible (same latent bug, same pattern as PR #3).
+- **Open, not fixable via the GitHub connector — profile images:**
+  `profile.jpg` / `profile.webp` are still not on the branch. Zahid
+  must add them via web UI / local git push before merging.
