@@ -1,5 +1,37 @@
 # Changelog — zahidchandio.com revamp
 
+## 2026-12-06 — Design refresh PR created
+
+- **Pull request:** https://github.com/ZahidChandio/portfolio/pull/3 —
+  "Design refresh: theme, fonts, nav, light Work section", branch
+  `design/theme-fonts-nav-2026-12-06` → `main`, head commit
+  `8c00c615989147fdcac9b2230dbbf218c8956a69`. **Not merged, not deployed.**
+- **Overlap with PR #2:** this PR is based on `main`, so it includes the
+  whole PR #2 SEO package plus the design refresh. Zahid can either merge
+  this PR instead of PR #2 (it supersedes it — close PR #2 after merging),
+  or merge PR #2 first, in which case this PR will need a rebase. PR #2
+  was NOT rebased or closed; that decision is his.
+- **Reviewer:** formal review request to @ZahidChandio failed — GitHub says
+  "Review cannot be requested from pull request author" (the PR is authored
+  as ZahidChandio via the GitHub App), so the PR body @-mentions
+  @ZahidChandio prominently at the top instead. Standing rule: every PR in
+  this repo must ask Zahid for review; see REVAMP-NOTES.md §7.
+- **Blocker before merging:** `profile.jpg` / `profile.webp` are NOT on
+  `main` and could not be uploaded via the GitHub connector (UTF-8 text
+  only). They are NOT on this branch either (verified). Add them to the
+  branch (GitHub web UI drag-and-drop, or a local git push) before merging,
+  or the hero photo — now also in the nav logo — 404s in the Vercel
+  preview / production. Note: DESIGN-NOTES.md §7 incorrectly says the
+  photo is already on `main` — it is not; `main` @ `2b9d269` has no
+  `profile.jpg`. The PR body carries the corrected blocker note.
+- **Design changes in this PR:** refined dark theme (dim grey
+  `#6f685d` → `#9a9082`, WCAG AA pass), light warm-paper Work section
+  (`#f4efe6`) on the homepage and `/work/*` pages, variable Fraunces +
+  Inter + JetBrains Mono fonts, nav with profile-photo logo, Contact
+  link, active state, rebuilt mobile nav (SVG hamburger + backdrop),
+  progressive-enhancement reveal. No copy, titles, meta, schema, sitemap
+  or URLs changed. See DESIGN-NOTES.md for full detail.
+
 ## 2026-12-06 — PR created
 
 - **Pull request:** https://github.com/ZahidChandio/portfolio/pull/2 —
