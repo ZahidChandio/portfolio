@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import Logo from '../../components/Logo.astro';
+import { SITE, caseStudies, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return caseStudies.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: caseStudies[(i + 1) % caseStudies.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+const url = `${SITE}/work/${p.slug}/`;
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE}/work/` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url },
+    ],
+  },
+  {
+    '@type': 'CreativeWork', name: p.h1, description: p.description, url,
+    creator: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio' },
+    keywords: p.stack.join(', '),
+  },
+];
+---
+<Base title={p.title} description={p.description} schema={schema}>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { href: '/work/', label: 'Work' }, { label: p.name }]} title={p.h1} lede={p.summary}>
+    <dl class="meta rise" style="--i:2">
+      <div><dt>Industry</dt><dd>{p.industry}</dd></div>
+      <div><dt>Role</dt><dd>{p.role}</dd></div>
+    </dl>
+  </PageHero>
+
+  <div class="wrap">
+    <figure class="hero-shot shot rise" style="--i:3">
+      <Image src={p.image} alt={p.imageAlt} widths={[640]} sizes="(max-width: 760px) 100vw, 640px" loading="eager" />
+    </figure>
+  </div>
+
+  <section class="cs">
+    <div class="wrap cs-grid">
+      <div class="cs-main">
+        <h2>The project</h2>
+        {p.story.map((t) => <p>{t}</p>)}
+        <h2>What I built</h2>
+        <ul class="built">
+          {p.built.map((b) => <li class="reveal"><Icon name="check" size={18} class="accent" />{b}</li>)}
+        </ul>
+      </div>
+      <aside class="cs-side">
+        <dl class="facts">
+          {p.facts.map((f) => <div class="card"><dd>{f.value}</dd><dt>{f.label}</dt></div>)}
+        </dl>
+        <h2 class="side-title">Stack</h2>
+        <ul class="stack">{p.stack.map((t) => <li><Logo name={t} size={16} />{t}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a class="next card" href={`/work/${next.slug}/`}>
+      <span class="mono muted">Next case study</span>
+      <span class="next-row"><strong>{next.name}</strong><Icon name="arrow-right" size={22} /></span>
+    </a>
+  </div>
+  <Contact />
+</Base>
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 12px 48px; padding-top: 8px; }
+  .meta div { display: grid; gap: 2px; }
+  .meta dt { font: 500 13px/1.4 var(--mono); color: var(--muted); }
+  .meta dd { font-weight: 500; }
+  .hero-shot { margin: 0; border-radius: calc(var(--r-card) + 6px); border: 1px solid var(--line); display: flex; justify-content: center; padding-top: clamp(24px, 5vw, 64px); }
+  .hero-shot :global(img) { max-width: 640px; }
+  .cs { padding-block: clamp(56px, 8vw, 104px); }
+  .cs-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .cs-main { display: grid; gap: 18px; max-width: 700px; }
+  .cs-main h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-top: 28px; }
+  .cs-main h2:first-child { margin-top: 0; }
+  .cs-main > p { font-size: 1.1rem; color: var(--muted); }
+  .built { display: grid; gap: 2px; }
+  .built li { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .built :global(.icon) { flex-shrink: 0; translate: 0 3px; }
+  .cs-side { display: grid; gap: 16px; position: sticky; top: calc(var(--nav-h) + 24px); }
+  .facts { display: grid; gap: 10px; }
+  .facts div { padding: 18px 20px; display: grid; gap: 2px; }
+  .facts dd { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; }
+  .facts dt { color: var(--muted); font-size: 14px; }
+  .side-title { font-size: 1.05rem; margin-top: 12px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; }
+  .next { display: grid; gap: 6px; padding: clamp(24px, 4vw, 40px); margin-bottom: 8px; transition: border-color .25s; }
+  .next:hover { border-color: var(--line-strong); }
+  .next-row { display: flex; justify-content: space-between; align-items: center; font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -0.03em; }
+  .next-row :global(.icon) { transition: transform .3s var(--ease); }
+  .next:hover .next-row :global(.icon) { transform: translateX(6px); }
+  @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-side { position: static; } }
+</style>

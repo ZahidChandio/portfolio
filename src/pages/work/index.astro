@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, caseStudies, moreProjects } from '../../data/site';
+const schema = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE}/work/` },
+  ],
+}];
+---
+<Base
+  title="Selected Work: SaaS, Healthcare & Fintech Projects | Zahid Chandio"
+  description="Selected work by Zahid Chandio, full-stack developer: OptiKPI, a patient scheduling platform, a mortgage broker portal, a gemstone order app, TaxTek.ai, Fullframe and more."
+  schema={schema}
+>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Work' }]} title="Selected work" lede="Products I have built and shipped for clients in healthcare, finance, marketing and commerce." />
+  <section class="list">
+    <div class="wrap">
+      <div class="grid">
+        {caseStudies.map((p) => (
+          <a href={`/work/${p.slug}/`} class="case card reveal">
+            <div class="shot"><Image src={p.image} alt={p.imageAlt} widths={[480, 640]} sizes="(max-width: 760px) 100vw, 580px" /></div>
+            <div class="body">
+              <p class="mono accent">{p.industry}</p>
+              <h2>{p.name}</h2>
+              <p class="muted">{p.summary}</p>
+              <span class="link-arrow">Read the case study <Icon name="arrow-right" size={16} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <h2 class="more-h">More projects</h2>
+      <ul class="more">
+        {moreProjects.map((p) => (
+          <li class="card reveal">
+            {p.image && <div class="shot"><Image src={p.image} alt={p.imageAlt!} widths={[400, 640]} sizes="(max-width: 760px) 100vw, 380px" /></div>}
+            <div class="body">
+              <p class="mono muted">{p.industry}</p>
+              <h3>{p.name}</h3>
+              <p class="muted">{p.summary}</p>
+              <ul class="tags">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Contact />
+</Base>
+<style>
+  .list { padding-bottom: clamp(40px, 6vw, 80px); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .case { overflow: hidden; display: flex; flex-direction: column; transition: border-color .25s; }
+  .case:hover { border-color: var(--line-strong); }
+  .case:hover .shot :global(img) { transform: translateY(-6px); }
+  .case .shot, .more .shot { border-radius: 0; }
+  .body { display: grid; gap: 10px; padding: 24px 28px 28px; justify-items: start; }
+  .body h2 { font-size: 1.6rem; letter-spacing: -0.03em; }
+  .more-h { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: clamp(64px, 8vw, 104px) 0 24px; }
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+  .more li { overflow: hidden; }
+  .more li:nth-child(n+3) { grid-row: auto; }
+  .more .shot :global(img) { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .more h3 { font-size: 1.15rem; }
+  @media (max-width: 1000px) { .more { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .grid, .more { grid-template-columns: 1fr; } }
+</style>

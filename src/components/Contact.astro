@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import { EMAIL, MAILTO, UPWORK } from '../data/site';
+---
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-copy">
+        <p class="status"><span class="live" aria-hidden="true"></span> Available for new projects</p>
+        <h2 id="contact-title">Got a prototype that needs to go live?</h2>
+        <p class="lede">Send a short description of the project and where it is stuck. I reply with a suggested approach and timeline.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href={MAILTO}>Start a project <Icon name="arrow-right" /></a>
+          <a class="btn btn-ghost" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="arrow-up-right" class="icon-diag" /></a>
+        </div>
+      </div>
+      <div class="contact-side">
+        <div class="email-row">
+          <a href={`mailto:${EMAIL}`} class="email">{EMAIL}</a>
+          <button type="button" class="copy" data-copy={EMAIL} hidden aria-label="Copy email address">
+            <span class="copy-idle"><Icon name="copy" /></span>
+            <span class="copy-done"><Icon name="check" /></span>
+          </button>
+        </div>
+        <dl class="contact-facts">
+          <div><dt>Based in</dt><dd>Karachi, Pakistan (UTC+5)</dd></div>
+          <div><dt>Works with</dt><dd>Founders and teams worldwide</dd></div>
+          <div><dt>Engagement</dt><dd>Milestone-based, fixed or hourly</dd></div>
+        </dl>
+        <p class="copied" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) => {
+    if (!navigator.clipboard) return;
+    btn.hidden = false;
+    const status = btn.closest('.contact-side')?.querySelector('.copied');
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+      btn.classList.add('done');
+      if (status) status.textContent = 'Email address copied';
+      setTimeout(() => { btn.classList.remove('done'); if (status) status.textContent = ''; }, 2000);
+    });
+  });
+</script>
+
+<style>
+  .contact-card {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: end;
+    padding: clamp(32px, 6vw, 72px); border-radius: calc(var(--r-card) + 6px);
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  }
+  .contact-copy { display: grid; gap: 20px; }
+  .contact { padding-top: clamp(16px, 3vw, 40px); }
+  .contact h2 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); max-width: 17ch; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mono); color: var(--accent); }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .contact-side { display: grid; gap: 24px; }
+  .email-row { display: flex; align-items: center; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .email { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 500; letter-spacing: -0.02em; word-break: break-all; }
+  .email:hover { color: var(--accent); }
+  .copy {
+    width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s, color .2s;
+  }
+  .copy[hidden] { display: none; }
+  .copy:hover { border-color: var(--ink); }
+  .copy > span { grid-area: 1 / 1; display: grid; transition: opacity .2s, transform .3s var(--ease); }
+  .copy-done { opacity: 0; transform: scale(.6); color: var(--accent); }
+  .copy.done .copy-idle { opacity: 0; transform: scale(.6); }
+  .copy.done .copy-done { opacity: 1; transform: none; }
+  .contact-facts { display: grid; gap: 14px; }
+  .contact-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 15px; }
+  .contact-facts dt { color: var(--muted); }
+  .copied { font-size: 13px; color: var(--accent); min-height: 1em; }
+  @media (max-width: 860px) { .contact-card { grid-template-columns: 1fr; align-items: start; } }
+</style>
