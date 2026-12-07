@@ -1,28 +1,25 @@
 # zahidchandio.com
 
-Source for [www.zahidchandio.com](https://www.zahidchandio.com), the portfolio site of Zahid Chandio, full-stack developer (Next.js, React, Supabase, Stripe).
+Portfolio and lead-generation site for Zahid Chandio, full-stack developer
+(Next.js, React, Supabase, Stripe). Live at [www.zahidchandio.com](https://www.zahidchandio.com).
 
-A static site (plain HTML/CSS, no build step, no framework) hosted on Vercel. Every push to `main` deploys to production — so land changes via a branch + pull request, never by pushing to `main` directly.
-
-## Structure
-
-- `index.html` — home page (hub: hero, stats, services, work, stack, experience, process, contact)
-- `services/` — service hub + 6 service pages (`services/<slug>/index.html`)
-- `work/` — work hub + 3 case-study pages (`work/<slug>/index.html`)
-- `assets/css/main.css` — the whole site's CSS (extracted from the old inline `<style>`)
-- `assets/js/main.js` — year, reveal-on-scroll, mobile nav (deferred, progressive enhancement)
-- `profile.jpg` / `profile.webp` — Zahid's profile photo (from his GitHub avatar), hero + `apple-touch-icon`
-- `favicon.svg`, `og.png` — icon and social-share image
-- `robots.txt`, `sitemap.xml` — for search engines (12 pages)
-- `vercel.json` — clean URLs, no trailing slash, security + cache headers
-- `404.html` — custom not-found page (`noindex`)
-- `CHANGELOG.md`, `REVAMP-NOTES.md` — what changed in the Dec 2026 revamp, and why
-
-## Preview locally
+Built with [Astro](https://astro.build) as a fully static site: no client-side framework,
+about 1 KB of inline JS (mobile menu close, copy-email button). Hosted on Vercel; every
+push to `main` deploys production, so changes go through a branch and a pull request.
 
 ```bash
-python3 -m http.server 8123
-# open http://127.0.0.1:8123/
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs dist/
 ```
 
-No build, no dependencies. After approval, submit the sitemap in Google Search Console and request indexing for the new pages.
+## Where things live
+
+- `src/data/site.ts`: all copy (services, case studies, testimonials, experience, stats)
+- `src/pages/`: home, `services/`, `work/`, `404`, and `sitemap.xml` (generated from the data)
+- `src/layouts/Base.astro`: head/SEO tags, nav, footer
+- `src/styles/global.css`: design tokens (light and dark), type, buttons
+- `src/assets/`: images, optimised to WebP at build time
+- `public/`: favicon, `og.png` share image, `robots.txt`, `profile.jpg`
+
+See `CLAUDE.md` for the rules on content, SEO and design.

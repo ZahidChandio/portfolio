@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found | Zahid Chandio" description="This page does not exist. Go to the home page, services or selected work." noindex>
+  <section class="nf">
+    <div class="wrap">
+      <p class="mono muted">404</p>
+      <h1>That page isn’t here.</h1>
+      <p class="lede">It may have moved, or the link may be wrong. Everything else is one click away.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/">Back to home <Icon name="arrow-right" /></a>
+        <a class="btn btn-ghost" href="/services/">Services</a>
+        <a class="btn btn-ghost" href="/work/">Work</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: clamp(80px, 14vw, 180px); }
+  .nf .wrap { display: grid; gap: 20px; justify-items: start; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+</style>

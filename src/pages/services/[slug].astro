@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, MAILTO, services, projectBySlug, type Service } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const related = s.related.map(projectBySlug);
+const others = services.filter((o) => o.slug !== s.slug);
+const url = `${SITE}/services/${s.slug}/`;
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE}/services/` },
+      { '@type': 'ListItem', position: 3, name: s.name, item: url },
+    ],
+  },
+  {
+    '@type': 'Service', name: s.name, description: s.description, url, areaServed: 'Worldwide',
+    provider: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio' },
+  },
+];
+---
+<Base title={s.title} description={s.description} schema={schema}>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { href: '/services/', label: 'Services' }, { label: s.name }]} title={s.name} lede={s.lede}>
+    <ul class="tags rise" style="--i:2">{s.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+  </PageHero>
+
+  <section class="detail">
+    <div class="wrap detail-grid">
+      <div class="detail-main">
+        <h2>What this covers</h2>
+        <p class="big">{s.covers}</p>
+        <h2>What I check first</h2>
+        <ol class="checks">
+          {s.checks.map((c, i) => (
+            <li class="card reveal"><span class="mono accent">0{i + 1}</span><p>{c}</p></li>
+          ))}
+        </ol>
+        <h2>How it runs</h2>
+        <p class="muted">A short brief from you, then an approach and timeline from me, then work in milestones with clear written updates, then handover with documentation your team can actually use.</p>
+      </div>
+      <aside class="detail-side">
+        <div class="side-card card">
+          <h2 class="side-title">Need this for your app?</h2>
+          <p class="muted">Send a short description and I reply with an approach and timeline.</p>
+          <a class="btn btn-primary" href={MAILTO}>Start a project <Icon name="arrow-right" /></a>
+        </div>
+        <h2 class="side-title">Related work</h2>
+        {related.map((p) => (
+          <a href={`/work/${p.slug}/`} class="rel card">
+            <div class="shot"><Image src={p.image} alt={p.imageAlt} widths={[360, 640]} sizes="360px" /></div>
+            <span class="rel-body"><span class="mono muted">{p.industry}</span><strong>{p.name}</strong></span>
+          </a>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <section class="others">
+    <div class="wrap"><div class="others-inner">
+      <h2 class="side-title">Other services</h2>
+      <ul class="other-list">
+        {others.map((o) => <li><a href={`/services/${o.slug}/`}>{o.name} <Icon name="arrow-right" size={16} /></a></li>)}
+      </ul>
+    </div></div>
+  </section>
+  <Contact />
+</Base>
+<style>
+  .detail { padding-bottom: clamp(56px, 8vw, 104px); }
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .detail-main { display: grid; gap: 20px; max-width: 720px; }
+  .detail-main h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-top: 32px; }
+  .detail-main h2:first-child { margin-top: 0; }
+  .big { font-size: 1.2rem; line-height: 1.6; }
+  .checks { display: grid; gap: 12px; }
+  .checks li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 22px 24px; }
+  .detail-side { display: grid; gap: 16px; position: sticky; top: calc(var(--nav-h) + 24px); }
+  .side-card { padding: 28px; display: grid; gap: 14px; justify-items: start; background: var(--accent-soft); border-color: var(--accent-line); }
+  .side-title { font-size: 1.15rem; letter-spacing: -0.02em; }
+  .detail-side > .side-title { margin-top: 16px; }
+  .rel { overflow: hidden; display: grid; transition: border-color .25s; }
+  .rel:hover { border-color: var(--line-strong); }
+  .rel .shot { border-radius: 0; padding: 18px 18px 0; }
+  .rel .shot :global(img) { aspect-ratio: 16 / 8; object-fit: cover; object-position: top; }
+  .rel:hover .shot :global(img) { transform: translateY(-4px); }
+  .rel-body { display: grid; gap: 4px; padding: 16px 18px 18px; }
+  .others { padding-bottom: 24px; }
+  .others-inner { display: grid; gap: 16px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .other-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .other-list a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 500; font-size: 15px; transition: border-color .2s, background-color .2s; }
+  .other-list a:hover { border-color: var(--ink); background: var(--surface); }
+  @media (max-width: 900px) {
+    .detail-grid { grid-template-columns: 1fr; }
+    .detail-side { position: static; }
+  }
+</style>
