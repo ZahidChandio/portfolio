@@ -11,13 +11,6 @@ and rank for "Zahid Chandio" plus the service keywords. Judge every change by th
 - All copy lives in `src/data/site.ts` (services, projects, testimonials, experience).
   Pages render from it; do not hard-code content in pages.
 - Images go in `src/assets/` and are rendered with `astro:assets` `<Image>` / `<Picture>`.
-- Hosted on Vercel. `vercel.json` pins the framework, build command and headers.
-
-```bash
-npm run dev       # http://localhost:4321
-npm run build     # must pass before any commit
-npm run preview
-```
 
 ## Workflow (hard rules)
 
