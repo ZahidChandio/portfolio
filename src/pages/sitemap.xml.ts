@@ -1,6 +1,6 @@
-import { SITE, services, caseStudies } from '../data/site';
+import { SITE, LAST_MODIFIED, services, caseStudies } from '../data/site';
 
-const lastmod = '2026-12-07';
+const lastmod = LAST_MODIFIED;
 const paths = ['/', '/services/', ...services.map((s) => `/services/${s.slug}/`), '/work/', ...caseStudies.map((p) => `/work/${p.slug}/`)];
 
 export function GET() {
