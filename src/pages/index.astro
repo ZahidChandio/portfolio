@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import profile from '../assets/profile.jpg';
 import {
-  SITE, EMAIL, GITHUB, LINKEDIN, UPWORK, stats, services, caseStudies, moreProjects,
+  SITE, LAST_MODIFIED, EMAIL, GITHUB, LINKEDIN, UPWORK, stats, services, caseStudies, moreProjects,
   testimonials, stackGroups, experience, certifications, process,
 } from '../data/site';
 
@@ -19,7 +19,7 @@ const schema = [
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Zahid Chandio', inLanguage: 'en' },
   {
     '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Zahid Chandio, Full-Stack Developer',
-    dateModified: '2026-12-07', isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` },
+    dateModified: LAST_MODIFIED, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` },
   },
   {
     '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio', jobTitle: 'Full-Stack Developer',

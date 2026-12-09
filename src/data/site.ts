@@ -9,6 +9,9 @@ import taxtek from '../assets/work/taxtek.jpg';
 import fullframe from '../assets/work/fullframe.jpg';
 
 export const SITE = 'https://www.zahidchandio.com';
+
+/** Build time as a full ISO 8601 date-time (UTC). Google's ProfilePage rich result rejects date-only values. */
+export const LAST_MODIFIED = new Date().toISOString();
 export const EMAIL = 'zahid@zahidchandio.com';
 export const UPWORK = 'https://www.upwork.com/freelancers/~01db8e44a9898f2c71';
 export const GITHUB = 'https://github.com/ZahidChandio';
