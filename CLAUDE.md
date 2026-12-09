@@ -8,7 +8,8 @@ and rank for "Zahid Chandio" plus the service keywords. Judge every change by th
 
 - Astro (static output, `dist/`), no client-side framework. Plain CSS, tokens in
   `src/styles/global.css`, component styles scoped in `.astro` files.
-- All copy lives in `src/data/site.ts` (services, projects, testimonials, experience).
+- All copy lives in `src/data/site.ts` (services, projects, testimonials, experience)
+  and `src/data/articles.ts` (articles, each linked to one service).
   Pages render from it; do not hard-code content in pages.
 - Images go in `src/assets/` and are rendered with `astro:assets` `<Image>` / `<Picture>`.
 

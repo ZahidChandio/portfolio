@@ -12,14 +12,16 @@ interface Props {
   description: string;
   schema?: object[];
   noindex?: boolean;
+  ogType?: 'website' | 'article';
 }
-const { title, description, schema = [], noindex = false } = Astro.props;
+const { title, description, schema = [], noindex = false, ogType = 'website' } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE).href;
 const og = `${SITE}/og.png`;
 const nav = [
   { href: '/services/', label: 'Services' },
   { href: '/work/', label: 'Work' },
+  { href: '/articles/', label: 'Articles' },
   { href: '/#experience', label: 'Experience' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -38,7 +40,7 @@ const jsonLd = schema.length ? JSON.stringify({ '@context': 'https://schema.org'
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="Zahid Chandio" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:image" content={og} />
@@ -103,6 +105,7 @@ const jsonLd = schema.length ? JSON.stringify({ '@context': 'https://schema.org'
       <nav aria-label="Footer" class="footer-links">
         <a href="/services/">Services</a>
         <a href="/work/">Work</a>
+        <a href="/articles/">Articles</a>
         <a href={`mailto:${EMAIL}`}>Email</a>
         <a href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
         <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
