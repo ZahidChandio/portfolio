@@ -15,7 +15,7 @@ export const LAST_MODIFIED = new Date().toISOString();
 export const EMAIL = 'zahid@zahidchandio.com';
 export const UPWORK = 'https://www.upwork.com/freelancers/~01db8e44a9898f2c71';
 export const GITHUB = 'https://github.com/ZahidChandio';
-export const LINKEDIN = 'https://www.linkedin.com/in/zahid-chandio/';
+export const LINKEDIN = 'https://www.linkedin.com/in/zahidchandio/';
 export const MAILTO = `mailto:${EMAIL}?subject=Project%20inquiry`;
 
 // Checked on Upwork 2026-12-07.
