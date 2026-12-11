@@ -19,11 +19,11 @@ export const LINKEDIN = 'https://www.linkedin.com/in/zahidchandio/';
 export const MAILTO = `mailto:${EMAIL}?subject=Project%20inquiry`;
 
 // Checked on Upwork 2026-12-07.
-export const stats = [
+export const stats: { value: string; label: string; earnings?: boolean }[] = [
   { value: '100%', label: 'Job Success Score' },
   { value: '47', label: 'Projects delivered' },
   { value: '37', label: 'Client reviews' },
-  { value: '$80K+', label: 'Earned with clients' },
+  { value: '$80K+', label: 'Earned with clients', earnings: true },
 ];
 
 export type Service = {

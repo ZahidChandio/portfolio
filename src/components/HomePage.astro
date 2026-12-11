@@ -1,0 +1,426 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Contact from './Contact.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import profile from '../assets/profile.jpg';
+import {
+  SITE, LAST_MODIFIED, EMAIL, GITHUB, LINKEDIN, UPWORK, stats, services, caseStudies, moreProjects,
+  testimonials, stackGroups, experience, certifications, process,
+} from '../data/site';
+
+interface Props {
+  /** Leave out the earnings stat (served to visitors in Pakistan, see /middleware.ts). */
+  hideEarnings?: boolean;
+  noindex?: boolean;
+}
+const { hideEarnings = false, noindex = false } = Astro.props;
+const shownStats = hideEarnings ? stats.filter((s) => !s.earnings) : stats;
+
+const [featured, ...restCases] = caseStudies;
+const [quoteMain, ...quotes] = testimonials;
+const aiTools = ['Lovable', 'Bolt', 'v0', 'Cursor', 'Claude Code'];
+const prodStack = ['Next.js', 'Supabase', 'Stripe', 'Vercel'];
+
+const schema = [
+  { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Zahid Chandio', inLanguage: 'en' },
+  {
+    '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Zahid Chandio, Full-Stack Developer',
+    dateModified: LAST_MODIFIED, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` },
+  },
+  {
+    '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio', jobTitle: 'Full-Stack Developer',
+    description: 'Full-stack developer who takes AI-built prototypes and SaaS MVPs to production with Next.js, React, Supabase and Stripe. Top Rated Plus on Upwork.',
+    url: `${SITE}/`, image: `${SITE}/profile.jpg`, email: `mailto:${EMAIL}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Sciences and Technology (NUST)' },
+    knowsAbout: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Stripe', 'Node.js', 'NestJS', 'SaaS development', 'Row-level security'],
+    knowsLanguage: ['en', 'ur'],
+    sameAs: [GITHUB, LINKEDIN.replace(/\/$/, ''), UPWORK],
+  },
+];
+---
+<Base
+  noindex={noindex}
+  title="Zahid Chandio | Full-Stack Developer for Next.js, Supabase & Stripe"
+  description="Zahid Chandio is a full-stack developer who takes AI-built prototypes (Lovable, Bolt, v0, Cursor, Claude) to production with Next.js, React, Supabase and Stripe."
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status rise" style="--i:0"><span class="live" aria-hidden="true"></span> Available for new projects</p>
+        <h1 class="rise" style="--i:1">AI-built apps, taken to <span class="accent">production.</span></h1>
+        <p class="lede rise" style="--i:2">
+          I’m Zahid Chandio, a full-stack developer. You built the prototype with Lovable, Bolt, v0 or Cursor. I make it ready for real users and real money.
+        </p>
+        <div class="hero-cta rise" style="--i:3">
+          <a class="btn btn-primary" href="#contact">Start a project <Icon name="arrow-right" /></a>
+          <a class="btn btn-ghost" href="#work">See the work</a>
+        </div>
+      </div>
+      <figure class="hero-photo rise" style="--i:2">
+        <Image src={profile} alt="Zahid Chandio, full-stack developer" widths={[360, 460]} sizes="(max-width: 860px) 280px, 400px" loading="eager" fetchpriority="high" />
+        <figcaption>
+          <span><strong>Zahid Chandio</strong><span class="muted">Full-stack developer</span></span>
+          <a href={UPWORK} target="_blank" rel="noopener" class="badge" aria-label="Top Rated Plus on Upwork, opens Upwork profile">
+            <Logo name="Upwork" size={14} />
+            Top Rated Plus
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section class="proof" aria-label="Track record">
+    <div class="wrap">
+      <dl class:list={["stats", { "stats-3": shownStats.length === 3 }]} style={`--n:${shownStats.length}`}>
+        {shownStats.map((s) => (
+          <div class="stat"><dt>{s.label}</dt><dd>{s.value}</dd></div>
+        ))}
+      </dl>
+      <p class="proof-note mono">Numbers from my <a href={UPWORK} target="_blank" rel="noopener">Upwork profile <Icon name="arrow-up-right" size={13} /></a></p>
+    </div>
+  </section>
+
+  <!-- Services: bento with exactly six cells -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div class="section-head">
+          <h2 id="services-title">From a rough AI-generated codebase to an app you can sell.</h2>
+        </div>
+        <a class="link-arrow" href="/services/">All services <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="bento">
+        {services.map((s, i) => (
+          <a href={`/services/${s.slug}/`} class={`bento-cell card reveal cell-${i + 1}`}>
+            <div class="cell-top">
+              <h3>{s.name}</h3>
+              <span class="cell-arrow"><Icon name="arrow-up-right" /></span>
+            </div>
+            <p class="muted">{s.short}</p>
+            {i === 0 && (
+              <div class="flow" aria-label="Prototype tools on the left, production stack on the right">
+                <ul class="flow-from">{aiTools.map((t) => <li>{t}</li>)}</ul>
+                <span class="flow-arrow" aria-hidden="true"><Icon name="arrow-right" size={20} /></span>
+                <ul class="flow-to">{prodStack.map((t) => <li><Logo name={t} size={16} />{t}</li>)}</ul>
+              </div>
+            )}
+            <ul class="tags">{s.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div class="section-head">
+          <h2 id="work-title">Selected work</h2>
+          <p>Products I have built and shipped for clients in healthcare, finance, marketing and commerce.</p>
+        </div>
+        <a class="link-arrow" href="/work/">All work <Icon name="arrow-right" size={16} /></a>
+      </div>
+
+      <a href={`/work/${featured.slug}/`} class="case case-featured card reveal">
+        <div class="shot"><Image src={featured.image} alt={featured.imageAlt} widths={[480, 640]} sizes="(max-width: 860px) 100vw, 640px" /></div>
+        <div class="case-body">
+          <p class="case-meta mono">{featured.industry}</p>
+          <h3>{featured.h1}</h3>
+          <p class="muted">{featured.summary}</p>
+          <dl class="case-facts">
+            {featured.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+          </dl>
+          <span class="link-arrow">Read the case study <Icon name="arrow-right" size={16} /></span>
+        </div>
+      </a>
+
+      <div class="case-grid">
+        {restCases.map((p) => (
+          <a href={`/work/${p.slug}/`} class="case card reveal">
+            <div class="shot"><Image src={p.image} alt={p.imageAlt} widths={[400, 640]} sizes="(max-width: 860px) 100vw, 400px" /></div>
+            <div class="case-body">
+              <p class="case-meta mono">{p.industry}</p>
+              <h3>{p.name}</h3>
+              <p class="muted">{p.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="more reveal">
+        <h3 class="more-title">Also shipped</h3>
+        <ul class="more-list">
+          {moreProjects.map((p) => (
+            <li>
+              <p class="mono muted">{p.industry}</p>
+              <h4>{p.name}</h4>
+              <p class="muted">{p.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="voices-title">What clients say</h2>
+        <p>37 reviews on Upwork and a 100% Job Success Score. Quotes are verbatim.</p>
+      </div>
+      <div class="quotes">
+        <figure class="quote quote-main reveal">
+          <blockquote><p>“{quoteMain.quote}”</p></blockquote>
+          <figcaption><strong>Upwork client</strong><span class="muted">{quoteMain.project}, {quoteMain.date}</span></figcaption>
+        </figure>
+        <div class="quote-stack">
+          {quotes.map((q) => (
+            <figure class="quote card reveal">
+              <blockquote><p>“{q.quote}”</p></blockquote>
+              <figcaption><strong>Upwork client</strong><span class="muted">{q.project}, {q.date}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section class="section stack" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stack-title">Boring, proven tools your next developer already knows</h2>
+      </div>
+      <div class="stack-grid">
+        {stackGroups.map((g) => (
+          <div class="stack-col reveal">
+            <h3 class="mono muted">{g.name}</h3>
+            <ul>{g.items.map((t) => <li><Logo name={t} size={20} />{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About + experience -->
+  <section class="section about" id="experience" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <h2 id="about-title">Experience and education</h2>
+        <p class="lede">
+          I studied software engineering at NUST and have spent the years since building SaaS products, client portals and integrations. These days most of my work is taking apps people started with AI tools and making them safe to put in front of customers.
+        </p>
+        <div class="about-block">
+          <h3 class="mono muted">Education</h3>
+          <p><strong>BS Software Engineering</strong>, National University of Sciences and Technology (NUST), 2020-2024</p>
+          <p class="muted">Coding mentor on the side: taught C and C++ to learners of all levels.</p>
+        </div>
+        <div class="about-block">
+          <h3 class="mono muted">Certifications</h3>
+          <ul class="tags">{certifications.map((c) => <li class="tag">{c}</li>)}</ul>
+        </div>
+        <div class="about-block">
+          <h3 class="mono muted">Languages</h3>
+          <p>English (fluent), Urdu (native)</p>
+        </div>
+      </div>
+      <ol class="timeline">
+        {experience.map((e) => (
+          <li class="reveal">
+            <p class="mono muted when">{e.when}</p>
+            <div>
+              <h3>{e.role} <span class="at">at {e.org}</span></h3>
+              <p class="muted">
+                {e.href ? <>Chart fixes shipped in <a href={e.href} target="_blank" rel="noopener" class="inline-link">ApexCharts v5.4.0</a>, the JavaScript charting library.</> : e.text}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section process-section" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="process-title">How a project runs</h2>
+        <p>Milestone-based delivery with no surprises. Many clients come back for follow-up milestones.</p>
+      </div>
+      <ol class="process">
+        {process.map((s, i) => (
+          <li class="reveal">
+            <span class="step-n mono">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Contact />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { padding-block: clamp(48px, 8vw, 96px) clamp(56px, 7vw, 88px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .hero-copy { display: grid; gap: 24px; justify-items: start; }
+  .hero h1 { max-width: 13ch; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mono); color: var(--accent); padding: 8px 14px 8px 12px; border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 999px; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) { .live { animation: ping 2.4s var(--ease) infinite; } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent); } 80%, 100% { box-shadow: 0 0 0 8px transparent; } }
+  .hero-photo { margin: 0; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r-card) + 6px); box-shadow: var(--shadow-lg); }
+  .hero-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-card); }
+  .hero-photo figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 8px 6px; font-size: 14px; }
+  .hero-photo figcaption > span { display: grid; line-height: 1.35; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--mono); color: var(--accent); padding: 7px 10px; border-radius: 999px; background: var(--accent-soft); white-space: nowrap; }
+
+  /* Proof */
+  .proof { border-block: 1px solid var(--line); background: var(--surface); }
+  .stats { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); }
+  .stat { display: flex; flex-direction: column-reverse; gap: 6px; padding: 32px 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat dd { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+  .stat dt { color: var(--muted); font-size: 14px; }
+  .proof-note { padding-bottom: 20px; color: var(--muted); }
+  .proof-note a { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+  .proof-note a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .bento-cell { display: flex; flex-direction: column; gap: 14px; padding: 28px; transition: border-color .25s, transform .4s var(--ease); }
+  .bento-cell:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+  .bento-cell .tags { margin-top: auto; padding-top: 8px; }
+  .cell-top { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+  .cell-arrow { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); transition: background-color .25s, color .25s, border-color .25s, transform .4s var(--ease); }
+  .bento-cell:hover .cell-arrow { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: rotate(45deg); }
+  .cell-1 { grid-column: span 2; grid-row: span 2; background: var(--accent-soft); border-color: var(--accent-line); padding: 36px; }
+  .cell-1 h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -0.035em; }
+  .cell-1 > p { font-size: 1.05rem; max-width: 44ch; color: var(--ink); opacity: .8; }
+  .cell-1 .tag { background: transparent; border-color: var(--accent-line); }
+  .cell-6 { grid-column: span 4; display: grid; grid-template-columns: 1fr 1.3fr auto auto; align-items: center; gap: 24px; }
+  .cell-6 .cell-top { display: contents; }
+  .cell-6 h3 { order: 1; } .cell-6 > p { order: 2; } .cell-6 .tags { order: 3; margin: 0; padding: 0; } .cell-6 .cell-arrow { order: 4; }
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-block: auto 8px; padding-top: 24px; }
+  .flow ul { display: grid; gap: 8px; }
+  .flow li { display: flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); padding: 11px 14px; border-radius: 10px; }
+  .flow-from li { border: 1px dashed color-mix(in oklab, var(--ink) 28%, transparent); color: var(--muted); }
+  .flow-to li { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .flow-arrow { color: var(--accent); }
+
+  /* Work */
+  .work { background: var(--surface-2); border-block: 1px solid var(--line); }
+  .case { display: flex; flex-direction: column; overflow: hidden; transition: border-color .25s; }
+  .case:hover { border-color: var(--line-strong); }
+  .case:hover .shot :global(img) { transform: translateY(-6px); }
+  .case .shot { border-radius: 0; }
+  .case-body { display: grid; gap: 10px; padding: 24px 28px 28px; align-content: start; }
+  .case-body h3 { font-size: 1.35rem; }
+  .case-meta { color: var(--accent); }
+  .case-featured { display: grid; grid-template-columns: 1.15fr 1fr; margin-bottom: 16px; }
+  .case-featured .shot { padding: clamp(20px, 3.5vw, 48px); display: grid; place-items: center; }
+  .case-featured .shot :global(img) { border-radius: var(--r-img); border-bottom: 1px solid var(--line); }
+  .case-featured .case-body { padding: clamp(28px, 4vw, 48px); gap: 16px; align-content: center; }
+  .case-featured h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.03em; }
+  .case-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-block: 18px; border-block: 1px solid var(--line); margin-block: 6px; }
+  .case-facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
+  .case-facts dd { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+  .case-facts dt { font-size: 13px; color: var(--muted); }
+  .case-featured .link-arrow { justify-self: start; }
+  .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .case-grid .case:nth-child(2) { translate: 0 32px; }
+  .more { margin-top: clamp(72px, 8vw, 104px); display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
+  .more-title { font-size: 1.1rem; }
+  .more-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+  .more-list li { display: grid; gap: 6px; padding-top: 18px; border-top: 1px solid var(--line-strong); }
+  .more-list h4 { font-size: 1.05rem; letter-spacing: -0.015em; }
+  .more-list p:last-child { font-size: 15px; }
+
+  /* Quotes */
+  .quotes { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+  .quote { margin: 0; display: grid; gap: 20px; }
+  .quote figcaption { display: grid; font-size: 14px; line-height: 1.4; }
+  .quote-main { position: sticky; top: calc(var(--nav-h) + 32px); padding: clamp(8px, 2vw, 16px) clamp(0px, 2vw, 24px) 0 0; }
+  .quote-main blockquote p { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.3; letter-spacing: -0.03em; font-weight: 500; }
+  .quote-stack { display: grid; gap: 16px; }
+  .quote-stack .quote { padding: 26px 28px; }
+  .quote-stack blockquote p { font-size: 1.02rem; line-height: 1.55; }
+
+  /* Stack */
+  .stack { border-top: 1px solid var(--line); }
+  .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stack-col { padding: 24px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+  .stack-col h3 { font-weight: 500; margin-bottom: 16px; }
+  .stack-col ul { display: grid; gap: 4px; }
+  .stack-col li { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-weight: 500; }
+
+  /* About */
+  .about { background: var(--surface); border-block: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
+  .about-copy { display: grid; gap: 28px; position: sticky; top: calc(var(--nav-h) + 32px); }
+  .about-copy .lede { font-size: 1.1rem; }
+  .about-block { display: grid; gap: 10px; }
+  .about-block h3 { font-weight: 500; }
+  .timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding-block: 24px; border-top: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 1px solid var(--line); }
+  .timeline h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .at { color: var(--accent); font-weight: 500; }
+  .when { padding-top: 3px; }
+  .inline-link { color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+  .inline-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Process */
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: s; position: relative; }
+  .process li { display: grid; gap: 10px; align-content: start; padding-top: 28px; border-top: 2px solid var(--line-strong); position: relative; }
+  .process li::before { content: ''; position: absolute; top: -2px; left: 0; width: 40px; height: 2px; background: var(--accent); }
+  .step-n { color: var(--accent); }
+  .process h3 { font-size: 1.35rem; }
+
+  @media (max-width: 1024px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .cell-1 { grid-row: auto; }
+    .cell-6 { grid-column: span 2; grid-template-columns: 1fr auto; }
+    .cell-6 > p { grid-column: 1 / -1; order: 3; } .cell-6 .tags { order: 4; }
+    .case-grid { grid-template-columns: repeat(2, 1fr); }
+    .case-grid .case:nth-child(2) { translate: none; }
+    .case-grid .case:nth-child(3) { grid-column: span 2; }
+    .stack-grid, .process { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { max-width: 280px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .stat { padding: 24px 16px; }
+    .stats-3 { grid-template-columns: repeat(3, 1fr); }
+    .stats-3 .stat:nth-child(3) { border-left: 1px solid var(--line); padding-left: 16px; border-top: 0; }
+    .case-featured { grid-template-columns: 1fr; }
+    .more { grid-template-columns: 1fr; gap: 8px; }
+    .quotes, .about-grid { grid-template-columns: 1fr; }
+    .quote-main, .about-copy { position: static; }
+  }
+  @media (max-width: 640px) {
+    .bento, .case-grid, .stack-grid, .process, .more-list { grid-template-columns: 1fr; }
+    .cell-1, .cell-6, .case-grid .case:nth-child(3) { grid-column: auto; }
+    .cell-6 { display: flex; }
+    .cell-6 .cell-top { display: flex; }
+    .flow { grid-template-columns: 1fr; }
+    .flow ul { display: flex; flex-wrap: wrap; }
+    .flow-arrow { transform: rotate(90deg); justify-self: center; }
+    .case-facts { grid-template-columns: repeat(3, 1fr); }
+    .timeline li { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

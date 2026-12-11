@@ -1,0 +1,7 @@
+---
+// Served at "/" to visitors in Pakistan by /middleware.ts (a rewrite, so the
+// address bar still shows "/"). Same page without the earnings stat.
+// noindex and left out of the sitemap, so search engines only know "/".
+import HomePage from '../../components/HomePage.astro';
+---
+<HomePage hideEarnings noindex />
