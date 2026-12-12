@@ -340,6 +340,7 @@ const schema = [
   .case-facts dt { font-size: 13px; color: var(--muted); }
   .case-featured .link-arrow { justify-self: start; }
   .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .case-grid .case:nth-child(2) { translate: 0 32px; }
   .more { margin-top: clamp(72px, 8vw, 104px); display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
   .more-title { font-size: 1.1rem; }
   .more-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
@@ -393,6 +394,7 @@ const schema = [
     .cell-6 { grid-column: span 2; grid-template-columns: 1fr auto; }
     .cell-6 > p { grid-column: 1 / -1; order: 3; } .cell-6 .tags { order: 4; }
     .case-grid { grid-template-columns: repeat(2, 1fr); }
+    .case-grid .case:nth-child(2) { translate: none; }
     .case-grid .case:nth-child(3) { grid-column: span 2; }
     .stack-grid, .process { grid-template-columns: repeat(2, 1fr); }
   }
