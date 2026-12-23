@@ -275,9 +275,9 @@ export const articles: Article[] = [
   },
   {
     slug: 'supabase-auth-redirect-localhost-production',
-    title: 'Supabase Auth Emails Redirect to Localhost: How to Fix It in Production | Zahid Chandio',
+    title: 'Supabase Auth Emails Redirect to Localhost? Fix It in Production | Zahid Chandio',
     description:
-      'Why Supabase confirmation, magic link and password reset emails send users to localhost, and how to fix the Site URL, redirect allow list, redirectTo and email templates for production and Vercel previews.',
+      'Why Supabase confirmation, magic link and reset emails send users to localhost, and how to fix the Site URL, redirect URLs and email templates.',
     h1: 'Supabase auth emails redirect to localhost: how to fix it in production',
     dek: 'The app works on your machine, then the first real user clicks a confirmation link and lands on localhost:3000. Here is why, and the four places to fix it.',
     published: '2026-12-23T12:00:00+05:00',

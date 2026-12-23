@@ -161,7 +161,7 @@ export const services: Service[] = [
     name: 'Mobile apps',
     title: 'Mobile App Development: React Native & Flutter | Zahid Chandio',
     description:
-      'iOS and Android apps from Zahid Chandio with React Native and Flutter: built from scratch or from an AI-built prototype, wired to your Supabase or Node backend, and taken through App Store review.',
+      'iOS and Android apps with React Native and Flutter by Zahid Chandio: from scratch or from an AI-built prototype, through subscriptions and App Store review.',
     short: 'iOS and Android apps with React Native and Flutter, from first build through subscriptions and App Store review.',
     lede: 'iOS and Android apps, from first build to the App Store.',
     covers:
@@ -295,7 +295,7 @@ export const caseStudies: Project[] = [
     name: 'Neyla mobile app',
     title: 'Neyla: React Native Companion App for iOS & Android | Zahid Chandio',
     description:
-      'Neyla, a React Native companion app for books with audio versions, flashcards, trivia and memberships. Zahid Chandio designed its architecture, built it from scratch and took it through App Store review.',
+      'Neyla, a React Native companion app for books on iOS and Android. Zahid Chandio designed its architecture, built it and took it through App Store review.',
     h1: 'Neyla, a companion app for books on iOS and Android',
     industry: 'Consumer mobile app',
     role: 'Mobile developer: architecture to App Store release',
