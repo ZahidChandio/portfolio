@@ -4,7 +4,8 @@ import PageHero from '../../components/PageHero.astro';
 import Contact from '../../components/Contact.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE, MAILTO, services } from '../../data/site';
-import { articles, type Article } from '../../data/articles';
+import { articles, relatedArticles, type Article } from '../../data/articles';
+import { inline } from '../../lib/inline';
 
 export function getStaticPaths() {
   return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 const { a } = Astro.props as { a: Article };
 const url = `${SITE}/articles/${a.slug}/`;
 const service = services.find((s) => s.slug === a.service)!;
-const others = articles.filter((o) => o.slug !== a.slug);
+const others = relatedArticles(a);
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' });
 const schema = [
   {
@@ -36,7 +37,7 @@ const schema = [
 <Base title={a.title} description={a.description} schema={schema} ogType="article">
   <PageHero crumbs={[{ href: '/', label: 'Home' }, { href: '/articles/', label: 'Articles' }, { label: 'Article' }]} title={a.h1} lede={a.dek}>
     <p class="byline muted rise" style="--i:2">
-      By <a href="/">Zahid Chandio</a>, <time datetime={a.published}>{fmt(a.published)}</time>, {a.readMins} min read
+      By <a href="/">Zahid Chandio</a>, <time datetime={a.published}>{fmt(a.published)}</time>{fmt(a.updated) !== fmt(a.published) && <>, updated <time datetime={a.updated}>{fmt(a.updated)}</time></>}, {a.readMins} min read
     </p>
   </PageHero>
 
@@ -46,8 +47,8 @@ const schema = [
         {a.sections.map((s) => (
           <section>
             <h2>{s.h}</h2>
-            {s.p?.map((t) => <p>{t}</p>)}
-            {s.list && <ul>{s.list.map((li) => <li><Icon name="check" size={18} class="accent" /><span>{li}</span></li>)}</ul>}
+            {s.p?.map((t) => <p set:html={inline(t)} />)}
+            {s.list && <ul>{s.list.map((li) => <li><Icon name="check" size={18} class="accent" /><span set:html={inline(li)} /></li>)}</ul>}
             {s.code && <pre tabindex="0" aria-label={`${s.code.lang} example`}><code>{s.code.text}</code></pre>}
           </section>
         ))}
@@ -58,7 +59,7 @@ const schema = [
           <p class="muted">This is the work I do in <a href={`/services/${service.slug}/`} class="inline">{service.name.toLowerCase()}</a>. Send a short description and I reply with an approach and timeline.</p>
           <a class="btn btn-primary" href={MAILTO}>Start a project <Icon name="arrow-right" /></a>
         </div>
-        <h2 class="side-title">More articles</h2>
+        <h2 class="side-title">Related articles</h2>
         <ul class="more">
           {others.map((o) => <li><a href={`/articles/${o.slug}/`}>{o.h1}</a></li>)}
         </ul>
@@ -90,8 +91,8 @@ const schema = [
   .side-card { padding: 28px; display: grid; gap: 14px; justify-items: start; background: var(--accent-soft); border-color: var(--accent-line); }
   .side-title { font-size: 1.15rem; letter-spacing: -0.02em; }
   .side > .side-title { margin-top: 16px; }
-  .inline { color: var(--ink); border-bottom: 1px solid var(--line-strong); }
-  .inline:hover { border-color: var(--accent); }
+  .inline, .prose :global(a.inline) { color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+  .inline:hover, .prose :global(a.inline:hover) { border-color: var(--accent); }
   .more { display: grid; }
   .more a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 500; line-height: 1.4; transition: color .2s; }
   .more a:hover { color: var(--accent); }

@@ -39,6 +39,14 @@ and rank for "Zahid Chandio" plus the service keywords. Judge every change by th
   New pages appear in it automatically.
 - One `<h1>` per page, unique `<title>` and meta description, JSON-LD matching the
   visible content (Person/ProfilePage on home, Service on services, CreativeWork on work).
+- Titles 60 characters or fewer, meta descriptions 155 or fewer, so Google shows them whole.
+  Article titles carry no "| Zahid Chandio" suffix; the byline and site name do that job.
+- Article paragraphs and list items may link inside the site with `[text](/path/)`
+  (rendered by `src/lib/inline.ts`; external links are not turned into links). Every new
+  article links to its service page and to two or three related articles, and older articles
+  get a link back where it fits.
+- `public/<key>.txt` is the IndexNow key, used by `.github/workflows/indexnow.yml` to tell Bing
+  about pages after each deploy. Never rename or delete it.
 
 ## Design system
 

@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Contact from '../../components/Contact.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
-import { articles } from '../../data/articles';
+import { articlesByDate as articles } from '../../data/articles';
 
 const newestFirst = [...articles].sort((a, b) => +new Date(b.published) - +new Date(a.published));
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' });
@@ -24,8 +24,8 @@ const schema = [
 ];
 ---
 <Base
-  title="Articles: Shipping AI-Built Apps with Next.js, Supabase & Stripe | Zahid Chandio"
-  description="Practical guides by Zahid Chandio on taking Lovable, Bolt, v0 and Cursor apps to production: Supabase row-level security, Stripe webhooks, auth and launch checklists."
+  title="Supabase, Next.js & Stripe Guides | Zahid Chandio"
+  description="Practical guides on taking Lovable, Bolt, v0 and Cursor apps to production: Supabase RLS and auth, Stripe billing, mobile sign-in and launch checklists."
   schema={schema}
 >
   <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Articles' }]} title="Articles" lede="Practical notes on taking AI-built apps to production with Next.js, Supabase and Stripe." />
