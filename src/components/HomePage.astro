@@ -10,6 +10,7 @@ import {
   SITE, LAST_MODIFIED, EMAIL, GITHUB, LINKEDIN, UPWORK, stats, services, caseStudies, moreProjects,
   testimonials, stackGroups, experience, certifications, process,
 } from '../data/site';
+import { articlesByDate } from '../data/articles';
 
 interface Props {
   /** Leave out the earnings stat (served to visitors in Pakistan, see /middleware.ts). */
@@ -22,6 +23,7 @@ const shownStats = hideEarnings ? stats.filter((s) => !s.earnings) : stats;
 const homeCases = caseStudies.slice(0, 4); // /work/ lists every case study
 const reviewCount = stats.find((s) => s.label === 'Client reviews')?.value;
 const [quoteMain, ...quotes] = testimonials;
+const homeArticles = articlesByDate.slice(0, 3); // /articles/ lists them all
 
 const schema = [
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Zahid Chandio', inLanguage: 'en' },
@@ -200,6 +202,29 @@ const schema = [
     </div>
   </section>
 
+  <!-- Latest guides: links the home page to the articles that bring in search traffic -->
+  <section class="section guides" id="guides" aria-labelledby="guides-title">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div class="section-head">
+          <h2 id="guides-title">Guides from the work</h2>
+          <p>The problems I fix most often in AI-built apps, written up so you can check your own.</p>
+        </div>
+        <a class="link-arrow" href="/articles/">All articles <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <ul class="guide-list">
+        {homeArticles.map((a) => (
+          <li class="reveal">
+            <a href={`/articles/${a.slug}/`} class="guide">
+              <h3>{a.h1}</h3>
+              <p class="muted">{a.dek}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- About + experience -->
   <section class="section about" id="experience" aria-labelledby="about-title">
     <div class="wrap about-grid">
@@ -335,6 +360,12 @@ const schema = [
   /* Stack */
   .stack { border-top: 1px solid var(--line); }
   .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .guide-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+  .guide { display: grid; gap: 12px; align-content: start; height: 100%; padding-top: 18px; border-top: 1.5px solid var(--ink); }
+  .guide h3 { font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.3; }
+  .guide:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .guide:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 860px) { .guide-list { grid-template-columns: 1fr; } }
   .stack-col { padding-top: 18px; border-top: 1.5px solid var(--ink); }
   .stack-col h3 { font-size: 1.05rem; margin-bottom: 12px; }
   .stack-col ul { display: grid; gap: 2px; }

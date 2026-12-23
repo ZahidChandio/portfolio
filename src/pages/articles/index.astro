@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Contact from '../../components/Contact.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
-import { articlesByDate as articles } from '../../data/articles';
+import { articles } from '../../data/articles';
 
 const newestFirst = [...articles].sort((a, b) => +new Date(b.published) - +new Date(a.published));
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' });
@@ -28,7 +28,7 @@ const schema = [
   description="Practical guides on taking Lovable, Bolt, v0 and Cursor apps to production: Supabase RLS and auth, Stripe billing, mobile sign-in and launch checklists."
   schema={schema}
 >
-  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Articles' }]} title="Articles" lede="Practical notes on taking AI-built apps to production with Next.js, Supabase and Stripe." />
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Articles' }]} title="Articles" lede="Practical guides on taking AI-built apps to production with Next.js, Supabase and Stripe, and on shipping the mobile apps that share their backend." />
   <section class="list">
     <div class="wrap">
       <ul class="posts">
