@@ -128,10 +128,10 @@ const schema = [
       </div>
 
       <ol class="cases">
-        {homeCases.map((p, i) => (
+        {homeCases.map((p) => (
           <li class="case reveal">
             <a href={`/work/${p.slug}/`} class="case-shot shot" tabindex="-1" aria-hidden="true">
-              <Image src={p.image} alt={p.imageAlt} widths={[480, 720]} sizes="(max-width: 860px) 100vw, 680px" loading={i === 0 ? 'eager' : 'lazy'} />
+              <Image src={p.image} alt={p.imageAlt} widths={[480, 720]} sizes="(max-width: 860px) 100vw, 680px" loading="lazy" />
             </a>
             <div class="case-body">
               <p class="case-meta">{p.industry}</p>
