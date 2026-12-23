@@ -397,13 +397,14 @@ export const articles: Article[] = [
         ],
         code: {
           lang: 'sql',
-          text: 'create policy "Members read their organizations"\non public.organizations for select to authenticated\nusing (id in (select private.user_org_ids()));\n\ncreate policy "Members see memberships of their orgs"\non public.memberships for select to authenticated\nusing (org_id in (select private.user_org_ids()));\n\ncreate policy "Admins add members"\non public.memberships for insert to authenticated\nwith check (private.has_org_role(org_id, array[\'owner\', \'admin\']) and role <> \'owner\');\n\ncreate policy "Admins remove members"\non public.memberships for delete to authenticated\nusing (private.has_org_role(org_id, array[\'owner\', \'admin\']) and role <> \'owner\');\n\ncreate policy "Members read projects"\non public.projects for select to authenticated\nusing (org_id in (select private.user_org_ids()));\n\ncreate policy "Members create projects"\non public.projects for insert to authenticated\nwith check (org_id in (select private.user_org_ids()));\n\ncreate policy "Members update projects"\non public.projects for update to authenticated\nusing (org_id in (select private.user_org_ids()))\nwith check (org_id in (select private.user_org_ids()));\n\ncreate policy "Admins delete projects"\non public.projects for delete to authenticated\nusing (private.has_org_role(org_id, array[\'owner\', \'admin\']));',
+          text: 'create policy "Members read their organizations"\non public.organizations for select to authenticated\nusing (id in (select private.user_org_ids()));\n\ncreate policy "Owners rename their organization"\non public.organizations for update to authenticated\nusing (private.has_org_role(id, array[\'owner\']))\nwith check (private.has_org_role(id, array[\'owner\']));\n\ncreate policy "Members see memberships of their orgs"\non public.memberships for select to authenticated\nusing (org_id in (select private.user_org_ids()));\n\ncreate policy "Admins add members"\non public.memberships for insert to authenticated\nwith check (private.has_org_role(org_id, array[\'owner\', \'admin\']) and role <> \'owner\');\n\ncreate policy "Admins remove members"\non public.memberships for delete to authenticated\nusing (private.has_org_role(org_id, array[\'owner\', \'admin\']) and role <> \'owner\');\n\ncreate policy "Members read projects"\non public.projects for select to authenticated\nusing (org_id in (select private.user_org_ids()));\n\ncreate policy "Members create projects"\non public.projects for insert to authenticated\nwith check (org_id in (select private.user_org_ids()));\n\ncreate policy "Members update projects"\non public.projects for update to authenticated\nusing (org_id in (select private.user_org_ids()))\nwith check (org_id in (select private.user_org_ids()));\n\ncreate policy "Admins delete projects"\non public.projects for delete to authenticated\nusing (private.has_org_role(org_id, array[\'owner\', \'admin\']));',
         },
       },
       {
         h: '4. WITH CHECK stops rows moving between tenants',
         p: [
           'Look at the update policy on projects. USING decides which rows a member can target. WITH CHECK decides what the row may look like afterwards. Without it, a member of company A could update one of their own projects and set its org_id to company B\'s id, pushing data into another tenant. With it, Postgres rejects the update with "new row violates row-level security policy".',
+          'Role changes get the same care. There is deliberately no update policy on memberships, so nobody can promote themselves. When an owner needs to make someone an admin, do it through a small security definer function that checks the caller is an owner of that organization before it changes the row.',
         ],
       },
       {
@@ -565,12 +566,12 @@ export const articles: Article[] = [
       {
         h: '3. Export the data and restore it',
         p: [
-          'In Lovable, the database export lives under the project\'s database settings, and the file is downloaded from storage. Lovable describes it as a PostgreSQL custom-format .backup archive with zstd compression, so it is not a SQL file you can paste. Restore it with pg_restore from a recent Postgres version, using the connection string of your new project. I restore only the auth users and the public schema rather than the whole archive, because the new project already has its own Supabase system tables. Loading them with session_replication_role set to replica, as Supabase\'s own restore guide does, pauses triggers and foreign key checks during the load, so tables can arrive in any order and sign-up triggers do not create duplicate profile rows.',
-          'Run it against a throwaway project first. Restores fail on small things (an extension that is not enabled yet, a role that does not exist), and it is better to find them before the real cutover. Lovable also limits exports to one every 24 hours, which matters for planning the final copy.',
+          'In Lovable, start the export from More, Database, Manage, Settings ("Export project data"), then download the file from More, Storage. Lovable describes it as a PostgreSQL custom-format .backup archive with zstd compression, so it is not a SQL file you can paste. Restore it with pg_restore from Postgres 16 or newer, which reads zstd archives. I restore only the auth users and the public schema rather than the whole archive, because the new project already has its own Supabase system tables. Loading them with session_replication_role set to replica, as Supabase\'s own restore guide does, pauses triggers and foreign key checks during the load, so tables can arrive in any order and sign-up triggers do not create duplicate profile rows.',
+          'Run it against a throwaway project first. Restores fail on small things (an extension that is not enabled yet, a column the new project\'s auth tables do not have), and it is better to find them before the real cutover. If the auth tables differ between the two projects, Supabase\'s troubleshooting guide on migrating auth users between projects covers that case. For the connection string, use the one in your new project\'s Connect panel; if your network has no IPv6, pick the Session pooler string rather than the direct connection. Lovable also limits exports to one every 24 hours, which matters for planning the final copy.',
         ],
         code: {
           lang: 'bash',
-          text: 'DB="postgresql://postgres:<password>@db.<new-project-ref>.supabase.co:5432/postgres"\n\n# see what the archive holds\npg_restore --list export.backup | less\n\n# turn the parts you need into SQL files: users, then your own tables\npg_restore --data-only --no-owner --no-privileges \\\n  --schema=auth --table=users --table=identities --file=auth-data.sql export.backup\npg_restore --data-only --no-owner --no-privileges \\\n  --schema=public --file=public-data.sql export.backup\n\n# load both in one transaction, with triggers and foreign key checks paused\npsql "$DB" --single-transaction --variable ON_ERROR_STOP=1 \\\n  --command "set session_replication_role = replica" \\\n  --file auth-data.sql --file public-data.sql',
+          text: 'DB="<connection string from the Connect panel of the new project>"\n\n# see what the archive holds\npg_restore --list export.backup | less\n\n# turn the parts you need into SQL files: users, then your own tables\npg_restore --data-only --no-owner --no-privileges \\\n  --schema=auth --table=users --table=identities --file=auth-data.sql export.backup\npg_restore --data-only --no-owner --no-privileges \\\n  --schema=public --file=public-data.sql export.backup\n\n# load both in one transaction, with triggers and foreign key checks paused\npsql "$DB" --single-transaction --variable ON_ERROR_STOP=1 \\\n  --command "set session_replication_role = replica" \\\n  --file auth-data.sql --file public-data.sql',
         },
       },
       {
@@ -632,7 +633,7 @@ export const articles: Article[] = [
       {
         h: '2. List tables without RLS',
         p: [
-          'The SQL editor gives the same answer in one query. Any table this returns in the public schema is readable and writable with your public key, unless you have revoked its grants.',
+          'The SQL editor gives the same answer in one query. With Supabase\'s default grants, any table this returns in the public schema can be read and changed by anyone with your public key.',
         ],
         code: {
           lang: 'sql',
@@ -838,15 +839,16 @@ export const articles: Article[] = [
         list: [
           'The link opens the website: the app\'s redirect URL is missing from the allow list, so Supabase used the Site URL.',
           'It works in Expo Go but not in the store build: the exp:// URL is allowed but myapp:// is not, or the other way round.',
-          'The user lands in the app but stays signed out: the link was opened but nothing called setSession, or detectSessionInUrl was left on.',
-          'The link has expired or was already used: email security scanners sometimes open links before the user does. A one-time code that the user types (signInWithOtp, then verifyOtp) avoids this.',
+          'The user lands in the app but stays signed out: the link opened the app, but nothing read it and called setSession. Check that the listener is mounted on the first screen, including when the app was closed.',
+          'The link carries ?code= instead of tokens: the client uses the PKCE flow (flowType: \'pkce\'). Read the code from the URL and call supabase.auth.exchangeCodeForSession(code) instead of setSession.',
+          'The link has expired or was already used: email security scanners sometimes open links before the user does. A one-time code that the user types avoids this: put {{ .Token }} in the email template, send it with signInWithOtp, then call verifyOtp with the code and type \'email\'.',
           'Apple rejects the build: if you offer Google or other third-party sign-in on iOS, check App Store Review guideline 4.8 on offering Sign in with Apple or an equivalent option.',
         ],
       },
       {
         h: 'Shared backend, two apps',
         p: [
-          'The same Supabase project can serve your web app and your mobile app. Keep one set of RLS policies, add both apps\' redirect URLs, and test sign-in on a real device before you submit. Getting web and mobile to share auth, data and subscriptions cleanly is a large part of the [mobile app work](/services/mobile-apps-react-native-flutter/) I do, including the [Neyla app](/work/neyla-mobile-app/).',
+          'The same Supabase project can serve your web app and your mobile app. Keep one set of RLS policies, add both apps\' redirect URLs, and test sign-in on a real device before you submit. Getting web and mobile to share auth, data and subscriptions cleanly is a large part of the [mobile app work](/services/mobile-apps-react-native-flutter/) I do. The [Neyla case study](/work/neyla-mobile-app/) shows a React Native app I took from architecture to App Store release.',
         ],
       },
     ],
@@ -916,7 +918,7 @@ export const articles: Article[] = [
         list: [
           'Use the Stripe CLI to forward events to your local webhook route, and complete a test Checkout.',
           'Cancel from the Stripe customer portal and check that cancel_at_period_end flips and access stays until the period ends.',
-          'Use a test card that fails on renewal and check what the app shows during past_due.',
+          'Use Stripe test clocks to move a test subscription past its renewal date, with a test card that attaches but then declines, and check what the app shows during past_due.',
           'Replay the same event twice and confirm there is still one row.',
         ],
       },
@@ -974,7 +976,7 @@ export const articles: Article[] = [
         list: [
           'The browser should only ever have the public key. If a feature "needs" the service key in the frontend, it needs a server route or Edge Function and an RLS policy instead.',
           'Remove the key from git history if it was committed, but assume it was copied before you did.',
-          'Turn on secret scanning for your repository so the next leak is caught at push time.',
+          'Turn on secret scanning and push protection in your GitHub repository settings, so the next leak is caught before it is pushed.',
           'Run the [data exposure check for AI-built apps](/articles/check-supabase-app-exposed-data/), because a leaked key often comes with weak policies.',
         ],
       },
