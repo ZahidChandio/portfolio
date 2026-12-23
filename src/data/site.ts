@@ -303,7 +303,7 @@ export const caseStudies: Project[] = [
       'A companion app for books bought from partner stores. Designed the architecture, built it from scratch and got it live on the App Store.',
     story: [
       'Neyla turns a book bought from one of its partner stores into an app. Readers sign in with the email they used at checkout and each book unlocks its own hub: an audio version, flashcards, trivia or daily affirmations, depending on the book.',
-      'I designed the app\u2019s architecture and built it from scratch in React Native, so one codebase serves iOS and Android, including the store integrations, memberships and the App Store review process. A separate math app the client had planned now lives inside Neyla as an extra tab.',
+      'I designed the app\u2019s architecture and built it from scratch in React Native, so one codebase serves iOS and Android. That included the store integrations, memberships and getting through App Store review. A separate math app the client had planned now lives inside Neyla as an extra tab.',
     ],
     built: [
       'App architecture, designed from the start for one hub per book',
