@@ -293,9 +293,9 @@ export const caseStudies: Project[] = [
   {
     slug: 'neyla-mobile-app',
     name: 'Neyla mobile app',
-    title: 'Neyla: Companion App for Books on iOS & Android | Zahid Chandio',
+    title: 'Neyla: React Native Companion App for iOS & Android | Zahid Chandio',
     description:
-      'Neyla, a companion app for books with audio versions, flashcards, trivia and memberships. Zahid Chandio designed its architecture, built it from scratch and took it through App Store review.',
+      'Neyla, a React Native companion app for books with audio versions, flashcards, trivia and memberships. Zahid Chandio designed its architecture, built it from scratch and took it through App Store review.',
     h1: 'Neyla, a companion app for books on iOS and Android',
     industry: 'Consumer mobile app',
     role: 'Mobile developer: architecture to App Store release',
@@ -303,7 +303,7 @@ export const caseStudies: Project[] = [
       'A companion app for books bought from partner stores. Designed the architecture, built it from scratch and got it live on the App Store.',
     story: [
       'Neyla turns a book bought from one of its partner stores into an app. Readers sign in with the email they used at checkout and each book unlocks its own hub: an audio version, flashcards, trivia or daily affirmations, depending on the book.',
-      'I designed the app\u2019s architecture and built it from scratch, including the store integrations, memberships and the App Store review process. A separate math app the client had planned now lives inside Neyla as an extra tab.',
+      'I designed the app\u2019s architecture and built it from scratch in React Native, so one codebase serves iOS and Android, including the store integrations, memberships and the App Store review process. A separate math app the client had planned now lives inside Neyla as an extra tab.',
     ],
     built: [
       'App architecture, designed from the start for one hub per book',
@@ -314,11 +314,11 @@ export const caseStudies: Project[] = [
       'A math tab, folded in from what started as a separate app',
     ],
     facts: [
-      { value: 'iOS', label: 'live on the App Store' },
-      { value: 'Android', label: 'on Google Play' },
+      { value: 'Live', label: 'on the App Store and Google Play' },
+      { value: 'React Native', label: 'one codebase, iOS and Android' },
       { value: 'From scratch', label: 'architecture to release' },
     ],
-    stack: ['iOS', 'Android', 'App Store', 'In-app subscriptions'],
+    stack: ['React Native', 'iOS', 'Android', 'In-app subscriptions'],
     image: neyla,
     imageAlt: 'Neyla website showing the companion app with daily affirmation, books and audio player',
   },
