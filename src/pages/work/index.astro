@@ -26,7 +26,7 @@ const schema = [{
           <a href={`/work/${p.slug}/`} class="case card reveal">
             <div class="shot"><Image src={p.image} alt={p.imageAlt} widths={[480, 640]} sizes="(max-width: 760px) 100vw, 580px" /></div>
             <div class="body">
-              <p class="mono accent">{p.industry}</p>
+              <p class="kind accent">{p.industry}</p>
               <h2>{p.name}</h2>
               <p class="muted">{p.summary}</p>
               <span class="link-arrow">Read the case study <Icon name="arrow-right" size={16} /></span>
@@ -40,7 +40,7 @@ const schema = [{
           <li class="card reveal">
             {p.image && <div class="shot"><Image src={p.image} alt={p.imageAlt!} widths={[400, 640]} sizes="(max-width: 760px) 100vw, 380px" /></div>}
             <div class="body">
-              <p class="mono muted">{p.industry}</p>
+              <p class="kind accent">{p.industry}</p>
               <h3>{p.name}</h3>
               <p class="muted">{p.summary}</p>
               <ul class="tags">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
@@ -61,6 +61,7 @@ const schema = [{
   .case .shot, .more .shot { border-radius: 0; }
   .body { display: grid; gap: 10px; padding: 24px 28px 28px; justify-items: start; }
   .body h2 { font-size: 1.6rem; letter-spacing: -0.03em; }
+  .kind { font-size: 14px; font-weight: 500; }
   .more-h { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: clamp(64px, 8vw, 104px) 0 24px; }
   .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
   .more li { overflow: hidden; }

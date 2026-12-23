@@ -1,0 +1,97 @@
+---
+// The home page's signature: an app moving from prototype to live, one service per stage.
+// Draft stages have dashed outlines, production stages solid ones; "Live" is the only green.
+// One orchestrated load animation (CSS only): the track fills left to right and each stage
+// turns solid as the fill reaches it. Under reduced motion it renders in its final state.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const stages = [
+  { name: 'Prototype', note: 'Lovable, Bolt, v0, Cursor', href: '/services/prototype-to-production/', draft: true },
+  { name: 'Auth and RLS', note: 'Supabase auth, roles, 2FA', href: '/services/auth-security-roles/' },
+  { name: 'Payments', note: 'Stripe checkout and webhooks', href: '/services/payments-billing-stripe/' },
+  { name: 'Integrations', note: 'CRMs, APIs, two-way sync', href: '/services/api-crm-integrations/' },
+];
+const liveStack = ['Next.js', 'Supabase', 'Stripe', 'Vercel'];
+---
+<nav class="pipeline" aria-label="How an app goes from prototype to production">
+  <ol>
+    {stages.map((s, i) => (
+      <li class:list={['stage', { draft: s.draft }]} style={`--n:${i}`}>
+        <a href={s.href}>
+          <span class="stage-name">{s.name}</span>
+          <span class="stage-note">{s.note}</span>
+          <Icon name="arrow-up-right" size={16} class="stage-go" />
+        </a>
+      </li>
+    ))}
+    <li class="stage live" style={`--n:${stages.length}`}>
+      <a href="/work/">
+        <span class="stage-name"><span class="dot" aria-hidden="true"></span>Live</span>
+        <span class="stack">{liveStack.map((t) => <span class="stack-item"><Logo name={t} size={15} /><span class="visually-hidden">{t}</span></span>)}</span>
+        <Icon name="arrow-up-right" size={16} class="stage-go" />
+      </a>
+    </li>
+  </ol>
+  <span class="track" aria-hidden="true"><span class="fill"></span></span>
+</nav>
+
+<style>
+  .pipeline { position: relative; --gap: clamp(10px, 1.4vw, 16px); --dur: 1.6s; }
+  .pipeline ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); position: relative; z-index: 1; }
+  .stage a {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 6px 10px;
+    height: 100%; min-height: 112px; padding: 16px 16px 18px; border-radius: 14px;
+    background: var(--bg); border: 1.5px solid var(--ink); color: var(--ink);
+    transition: background-color .25s, transform .4s var(--ease);
+  }
+  .stage-name { grid-column: 1; font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; display: inline-flex; align-items: center; gap: 8px; }
+  .stage-note, .stack { grid-column: 1 / -1; font-size: 14px; line-height: 1.4; color: var(--muted); align-self: end; }
+  .stage a :global(.stage-go) { grid-column: 2; grid-row: 1; color: var(--muted); transition: transform .3s var(--ease), color .2s; }
+  .stage a:hover { background: var(--surface); transform: translateY(-2px); }
+  .stage a:hover :global(.stage-go) { color: var(--ink); transform: translate(2px, -2px); }
+
+  /* Draft: the prototype stays dashed and muted, it is where the work starts. */
+  .draft a { border-style: dashed; border-color: color-mix(in oklab, var(--ink) 45%, transparent); }
+  .draft .stage-name { color: var(--muted); }
+
+  /* Live: the only place the accent appears in the hero. */
+  .live a { border-color: var(--accent); background: var(--accent-soft); }
+  .live a:hover { background: var(--accent-soft); }
+  .live .stage-name { color: var(--accent); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent); }
+  .stack { display: flex; gap: 10px; color: var(--ink); }
+  .stack-item { display: inline-flex; }
+
+  /* The track runs behind the stages, through their vertical middle. */
+  .track { position: absolute; left: 8%; right: 8%; top: 50%; height: 1.5px; background: color-mix(in oklab, var(--ink) 18%, transparent); }
+  .fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fill { animation: fill var(--dur) var(--ease) .35s both; }
+    .stage:not(.draft) a { animation: solidify .45s ease-out both; animation-delay: calc(.35s + var(--n) * (var(--dur) / 5)); }
+    .live a { animation-name: golive; }
+    .live .dot { animation: pulse 2.6s ease-out calc(.35s + var(--dur)) 2; }
+  }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @keyframes solidify {
+    from { border-style: dashed; border-color: color-mix(in oklab, var(--ink) 35%, transparent); color: var(--muted); }
+  }
+  @keyframes golive {
+    from { border-style: dashed; border-color: color-mix(in oklab, var(--ink) 35%, transparent); background: var(--bg); }
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 50%, transparent); }
+    100% { box-shadow: 0 0 0 12px transparent; }
+  }
+
+  @media (max-width: 900px) {
+    .pipeline ol { grid-template-columns: repeat(2, 1fr); }
+    .live { grid-column: 1 / -1; }
+    .track { display: none; }
+  }
+  @media (max-width: 420px) {
+    .pipeline ol { grid-template-columns: 1fr; }
+    .stage a { min-height: 0; }
+  }
+</style>

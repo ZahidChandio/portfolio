@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
 import { articles } from '../../data/articles';
 
+const newestFirst = [...articles].sort((a, b) => +new Date(b.published) - +new Date(a.published));
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' });
 const schema = [
   {
@@ -31,10 +32,10 @@ const schema = [
   <section class="list">
     <div class="wrap">
       <ul class="posts">
-        {articles.map((a) => (
+        {newestFirst.map((a) => (
           <li class="reveal">
             <a href={`/articles/${a.slug}/`} class="post card">
-              <span class="mono muted"><time datetime={a.published}>{fmt(a.published)}</time> · {a.readMins} min read</span>
+              <span class="muted meta"><time datetime={a.published}>{fmt(a.published)}</time>, {a.readMins} min read</span>
               <h2>{a.h1}</h2>
               <p class="muted">{a.dek}</p>
               <span class="link-arrow">Read the article <Icon name="arrow-right" size={16} /></span>
@@ -52,5 +53,6 @@ const schema = [
   .post { display: grid; gap: 12px; justify-items: start; padding: clamp(24px, 3.5vw, 36px); transition: border-color .25s; }
   .post:hover { border-color: var(--line-strong); }
   .post h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.2; }
+  .meta { font-size: 14px; }
   .post:hover .link-arrow { border-color: var(--accent); color: var(--accent); }
 </style>
