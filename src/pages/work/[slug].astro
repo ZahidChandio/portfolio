@@ -54,7 +54,7 @@ const schema = [
       </div>
       <aside class="cs-side">
         <dl class="facts">
-          {p.facts.map((f) => <div class="card"><dd>{f.value}</dd><dt>{f.label}</dt></div>)}
+          {p.facts.map((f) => <div><dd>{f.value}</dd><dt>{f.label}</dt></div>)}
         </dl>
         <h2 class="side-title">Stack</h2>
         <ul class="stack">{p.stack.map((t) => <li><Logo name={t} size={16} />{t}</li>)}</ul>
@@ -63,7 +63,7 @@ const schema = [
   </section>
 
   <div class="wrap">
-    <a class="next card" href={`/work/${next.slug}/`}>
+    <a class="next" href={`/work/${next.slug}/`}>
       <span class="muted">Next case study</span>
       <span class="next-row"><strong>{next.name}</strong><Icon name="arrow-right" size={22} /></span>
     </a>
@@ -73,7 +73,7 @@ const schema = [
 <style>
   .meta { display: flex; flex-wrap: wrap; gap: 12px 48px; padding-top: 8px; }
   .meta div { display: grid; gap: 2px; }
-  .meta dt { font: 500 13px/1.4 var(--mono); color: var(--muted); }
+  .meta dt { font-size: 14px; color: var(--muted); }
   .meta dd { font-weight: 500; }
   .hero-shot { margin: 0; border-radius: calc(var(--r-card) + 6px); border: 1px solid var(--line); display: flex; justify-content: center; padding-top: clamp(24px, 5vw, 64px); }
   .hero-shot :global(img) { max-width: 640px; }
@@ -87,16 +87,15 @@ const schema = [
   .built li { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .built :global(.icon) { flex-shrink: 0; translate: 0 3px; }
   .cs-side { display: grid; gap: 16px; position: sticky; top: calc(var(--nav-h) + 24px); }
-  .facts { display: grid; gap: 10px; }
-  .facts div { padding: 18px 20px; display: grid; gap: 2px; }
+  .facts { display: grid; border-top: 1px solid var(--ink); }
+  .facts div { padding: 16px 0; display: grid; gap: 2px; border-bottom: 1px solid var(--line); }
   .facts dd { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; }
   .facts dt { color: var(--muted); font-size: 14px; }
   .side-title { font-size: 1.05rem; margin-top: 12px; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; }
   .stack li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; }
-  .next { display: grid; gap: 6px; padding: clamp(24px, 4vw, 40px); margin-bottom: 8px; transition: border-color .25s; }
-  .next:hover { border-color: var(--line-strong); }
-  .next-row { display: flex; justify-content: space-between; align-items: center; font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -0.03em; }
+  .next { display: grid; gap: 6px; padding-block: clamp(28px, 4vw, 44px); margin-bottom: 8px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .next-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: clamp(1.6rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.035em; }
   .next-row :global(.icon) { transition: transform .3s var(--ease); }
   .next:hover .next-row :global(.icon) { transform: translateX(6px); }
   @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-side { position: static; } }
