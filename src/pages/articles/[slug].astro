@@ -25,7 +25,7 @@ const schema = [
   },
   {
     '@type': 'BlogPosting', '@id': `${url}#article`, headline: a.h1, description: a.description, url,
-    mainEntityOfPage: url, image: `${SITE}/og.png`, inLanguage: 'en',
+    mainEntityOfPage: url, image: `${SITE}/og.png?v=2`, inLanguage: 'en',
     datePublished: a.published, dateModified: a.updated, keywords: a.keywords.join(', '),
     author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio', url: `${SITE}/` },
     publisher: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio' },

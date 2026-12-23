@@ -7,6 +7,8 @@ import mortgage from '../assets/work/mortgage-portal.jpg';
 import gemstone from '../assets/work/gemstone-orders.jpg';
 import taxtek from '../assets/work/taxtek.jpg';
 import fullframe from '../assets/work/fullframe.jpg';
+import neyla from '../assets/work/neyla.jpg';
+import educatorsHub from '../assets/work/educators-hub.jpg';
 
 export const SITE = 'https://www.zahidchandio.com';
 
@@ -23,11 +25,11 @@ export const GITHUB = 'https://github.com/ZahidChandio';
 export const LINKEDIN = 'https://www.linkedin.com/in/zahidchandio/';
 export const MAILTO = `mailto:${EMAIL}?subject=Project%20inquiry`;
 
-// Checked on Upwork 2026-12-07.
+// Checked on Upwork 2026-12-23.
 export const stats: { value: string; label: string; earnings?: boolean }[] = [
   { value: '100%', label: 'Job Success Score' },
   { value: '47', label: 'Projects delivered' },
-  { value: '37', label: 'Client reviews' },
+  { value: '38', label: 'Client reviews' },
   { value: '$80K+', label: 'Earned with clients', earnings: true },
 ];
 
@@ -154,6 +156,24 @@ export const services: Service[] = [
     tags: ['Portals', 'PDF export', 'Workflows'],
     related: ['gemstone-order-app', 'mortgage-broker-portal'],
   },
+  {
+    slug: 'mobile-apps-react-native-flutter',
+    name: 'Mobile apps',
+    title: 'Mobile App Development: React Native & Flutter | Zahid Chandio',
+    description:
+      'iOS and Android apps from Zahid Chandio with React Native and Flutter: built from scratch or from an AI-built prototype, wired to your Supabase or Node backend, and taken through App Store review.',
+    short: 'iOS and Android apps with React Native and Flutter, from first build through subscriptions and App Store review.',
+    lede: 'iOS and Android apps, from first build to the App Store.',
+    covers:
+      'Mobile apps that share a backend with your web app: auth, subscriptions and in-app purchases, push notifications, offline-friendly screens, and the release work that decides whether an app actually ships, from store listings to App Store review.',
+    checks: [
+      'Which framework fits your team: React Native if your web app is React, Flutter where it is the better fit.',
+      'Auth, subscriptions and push notifications, and how they stay in sync with your backend.',
+      'What App Store and Google Play review will ask for, before you submit.',
+    ],
+    tags: ['React Native', 'Flutter', 'App Store'],
+    related: ['neyla-mobile-app', 'optikpi-marketing-automation'],
+  },
 ];
 
 export type Project = {
@@ -205,38 +225,6 @@ export const caseStudies: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Prisma', 'MongoDB', 'BigQuery', 'Twilio', 'AWS Lambda', 'Google Cloud', 'Tailwind CSS', 'React Native', 'Flutter'],
     image: optikpi,
     imageAlt: 'OptiKPI engagement dashboard showing send-outs, delivery and engagement by channel',
-  },
-  {
-    slug: 'patient-scheduling-platform',
-    name: 'Patient scheduling platform',
-    title: 'Patient Scheduling Platform: Healthcare SaaS | Zahid Chandio',
-    description:
-      'A multi-tenant patient scheduling platform by Zahid Chandio: online booking for dental and medical practices on the NexHealth EHR/PMS API, with Stripe card-on-file and reminders.',
-    h1: 'Multi-tenant patient scheduling platform',
-    industry: 'Healthcare SaaS',
-    role: 'Full-stack developer, built and maintains it',
-    summary:
-      'Online booking for dental and medical practices on the NexHealth EHR/PMS API. Patients book a live slot in a few clicks.',
-    story: [
-      'A multi-tenant online booking platform for dental and medical practices, running on the NexHealth EHR/PMS API. Patients pick a provider, location and live time slot, then book in a few clicks.',
-      'Practices get an admin dashboard for setup, reports and booking analytics. I built the platform and maintain it, including the NexHealth integration that keeps bookings and practice data in sync.',
-    ],
-    built: [
-      'NexHealth API integration with data sync and webhooks',
-      'Live slot booking by provider and location',
-      'Admin dashboard with reports and booking analytics',
-      'Stripe card-on-file payments',
-      'SMS and email notifications, plus review requests',
-      'Insurance plan handling and bot protection',
-    ],
-    facts: [
-      { value: 'Multi-tenant', label: 'one platform, many practices' },
-      { value: 'NexHealth', label: 'EHR/PMS integration' },
-      { value: 'Jest', label: 'tested, shipped with Docker' },
-    ],
-    stack: ['React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Stripe', 'Docker', 'Jest'],
-    image: scheduling,
-    imageAlt: 'Patient booking flow asking whether the visitor is a new or existing patient',
   },
   {
     slug: 'mortgage-broker-portal',
@@ -302,6 +290,70 @@ export const caseStudies: Project[] = [
     image: gemstone,
     imageAlt: 'Bilingual sign-in screen for the gemstone wholesaler’s digital order form',
   },
+  {
+    slug: 'neyla-mobile-app',
+    name: 'Neyla mobile app',
+    title: 'Neyla: Companion App for Books on iOS & Android | Zahid Chandio',
+    description:
+      'Neyla, a companion app for books with audio versions, flashcards, trivia and memberships. Zahid Chandio designed its architecture, built it from scratch and took it through App Store review.',
+    h1: 'Neyla, a companion app for books on iOS and Android',
+    industry: 'Consumer mobile app',
+    role: 'Mobile developer: architecture to App Store release',
+    summary:
+      'A companion app for books bought from partner stores. Designed the architecture, built it from scratch and got it live on the App Store.',
+    story: [
+      'Neyla turns a book bought from one of its partner stores into an app. Readers sign in with the email they used at checkout and each book unlocks its own hub: an audio version, flashcards, trivia or daily affirmations, depending on the book.',
+      'I designed the app\u2019s architecture and built it from scratch, including the store integrations, memberships and the App Store review process. A separate math app the client had planned now lives inside Neyla as an extra tab.',
+    ],
+    built: [
+      'App architecture, designed from the start for one hub per book',
+      'Sign-in with the email used at checkout on partner stores',
+      'Audio versions with chapter playback, speed control and offline downloads',
+      'Say-it flashcards, trivia and daily affirmations',
+      'Memberships, store integrations and App Store review',
+      'A math tab, folded in from what started as a separate app',
+    ],
+    facts: [
+      { value: 'iOS', label: 'live on the App Store' },
+      { value: 'Android', label: 'on Google Play' },
+      { value: 'From scratch', label: 'architecture to release' },
+    ],
+    stack: ['iOS', 'Android', 'App Store', 'In-app subscriptions'],
+    image: neyla,
+    imageAlt: 'Neyla website showing the companion app with daily affirmation, books and audio player',
+  },
+  {
+    slug: 'patient-scheduling-platform',
+    name: 'Patient scheduling platform',
+    title: 'Patient Scheduling Platform: Healthcare SaaS | Zahid Chandio',
+    description:
+      'A multi-tenant patient scheduling platform by Zahid Chandio: online booking for dental and medical practices on the NexHealth EHR/PMS API, with Stripe card-on-file and reminders.',
+    h1: 'Multi-tenant patient scheduling platform',
+    industry: 'Healthcare SaaS',
+    role: 'Full-stack developer, built and maintains it',
+    summary:
+      'Online booking for dental and medical practices on the NexHealth EHR/PMS API. Patients book a live slot in a few clicks.',
+    story: [
+      'A multi-tenant online booking platform for dental and medical practices, running on the NexHealth EHR/PMS API. Patients pick a provider, location and live time slot, then book in a few clicks.',
+      'Practices get an admin dashboard for setup, reports and booking analytics. I built the platform and maintain it, including the NexHealth integration that keeps bookings and practice data in sync.',
+    ],
+    built: [
+      'NexHealth API integration with data sync and webhooks',
+      'Live slot booking by provider and location',
+      'Admin dashboard with reports and booking analytics',
+      'Stripe card-on-file payments',
+      'SMS and email notifications, plus review requests',
+      'Insurance plan handling and bot protection',
+    ],
+    facts: [
+      { value: 'Multi-tenant', label: 'one platform, many practices' },
+      { value: 'NexHealth', label: 'EHR/PMS integration' },
+      { value: 'Jest', label: 'tested, shipped with Docker' },
+    ],
+    stack: ['React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Stripe', 'Docker', 'Jest'],
+    image: scheduling,
+    imageAlt: 'Patient booking flow asking whether the visitor is a new or existing patient',
+  },
 ];
 
 export const moreProjects: {
@@ -322,10 +374,20 @@ export const moreProjects: {
     imageAlt: 'TaxTek.ai marketing site hero',
   },
   {
+    name: 'Educator\u2019s Hub',
+    industry: 'EU co-funded education platform',
+    summary:
+      'Fixed and stabilised a live platform where youth workers share teaching materials: production deploy, admin console fixes, Supabase RLS migrations, account deletion and a proper password reset flow.',
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'Vercel'],
+    image: educatorsHub,
+    imageAlt: 'Educator\u2019s Hub home page with library, methodology and sign-up',
+  },
+  {
     name: 'Fullframe',
-    industry: 'Film and TV platform',
-    summary: 'Tools that simplify script coverage and pre-production admin for film and TV professionals.',
-    stack: ['React', 'Django', 'Tailwind CSS', 'Azure'],
+    industry: 'AI for film and TV',
+    summary:
+      'An AI product for script and book coverage: writers upload a script and get a drafted coverage report. Built the React frontend and the LLM pipelines on the OpenAI API.',
+    stack: ['React', 'OpenAI API', 'Django', 'Tailwind CSS', 'Azure'],
     image: fullframe,
     imageAlt: 'Fullframe landing page for script coverage drafting',
   },
@@ -359,6 +421,12 @@ export const testimonials = [
   },
   {
     quote:
+      'He built our app from scratch and got it live on the App Store, and handled all the tricky stuff like store integrations, subscriptions and Apple reviews without us having to hold his hand.',
+    project: 'Mobile app launches',
+    date: 'Dec 2026',
+  },
+  {
+    quote:
       'Zahid was recommended to me by others and boy, he is a different league than others. So easy to work with and so fast…',
     project: 'Next.js polishing',
     date: 'Aug 2025',
@@ -388,7 +456,7 @@ export const experience: { when: string; role: string; org: string; prep?: strin
   { when: 'Now', role: 'Freelance full-stack developer', org: 'Upwork', prep: 'on', text: 'Top Rated Plus, 100% Job Success. SaaS, portals, mobile apps and AI-built apps taken to production.' },
   { when: '2026', role: 'Open-source contributor', org: 'ApexCharts', text: 'Chart fixes shipped in ApexCharts v5.4.0, the JavaScript charting library.', href: 'https://github.com/apexcharts/apexcharts.js/releases' },
   { when: '2024 to now', role: 'Senior full-stack developer', org: 'OptiKPI', text: 'Core developer on a marketing automation SaaS built with Next.js and TypeScript, plus its React Native and Flutter apps.' },
-  { when: '2023', role: 'Frontend developer', org: 'Fullframe', text: 'Built the React frontend for a platform serving film and TV professionals.' },
+  { when: '2023', role: 'Full-stack developer', org: 'Fullframe', text: 'Built the React frontend and OpenAI LLM pipelines for an AI script coverage product.' },
   { when: 'Earlier', role: 'Backend developer', org: 'Teknovation.io', text: 'Backend web development and APIs.' },
 ];
 
