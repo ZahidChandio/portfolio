@@ -35,8 +35,8 @@ const schema = [
 ---
 <Base title={a.title} description={a.description} schema={schema} ogType="article">
   <PageHero crumbs={[{ href: '/', label: 'Home' }, { href: '/articles/', label: 'Articles' }, { label: 'Article' }]} title={a.h1} lede={a.dek}>
-    <p class="byline mono muted rise" style="--i:2">
-      By <a href="/">Zahid Chandio</a> · <time datetime={a.published}>{fmt(a.published)}</time> · {a.readMins} min read
+    <p class="byline muted rise" style="--i:2">
+      By <a href="/">Zahid Chandio</a>, <time datetime={a.published}>{fmt(a.published)}</time>, {a.readMins} min read
     </p>
   </PageHero>
 
@@ -68,6 +68,7 @@ const schema = [
   <Contact />
 </Base>
 <style>
+  .byline { font-size: 14px; }
   .byline a { border-bottom: 1px solid var(--line-strong); }
   .byline a:hover { color: var(--ink); }
   .post { padding-bottom: clamp(56px, 8vw, 104px); }

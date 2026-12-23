@@ -43,7 +43,7 @@ const schema = [
         <h2>What I check first</h2>
         <ol class="checks">
           {s.checks.map((c, i) => (
-            <li class="card reveal"><span class="mono accent">0{i + 1}</span><p>{c}</p></li>
+            <li class="reveal"><span class="check-n">{i + 1}</span><p>{c}</p></li>
           ))}
         </ol>
         <h2>How it runs</h2>
@@ -65,7 +65,7 @@ const schema = [
         {related.map((p) => (
           <a href={`/work/${p.slug}/`} class="rel card">
             <div class="shot"><Image src={p.image} alt={p.imageAlt} widths={[360, 640]} sizes="360px" /></div>
-            <span class="rel-body"><span class="mono muted">{p.industry}</span><strong>{p.name}</strong></span>
+            <span class="rel-body"><span class="muted kind">{p.industry}</span><strong>{p.name}</strong></span>
           </a>
         ))}
       </aside>
@@ -89,10 +89,11 @@ const schema = [
   .detail-main h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-top: 32px; }
   .detail-main h2:first-child { margin-top: 0; }
   .big { font-size: 1.2rem; line-height: 1.6; }
-  .checks { display: grid; gap: 12px; }
-  .checks li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 22px 24px; }
+  .checks { display: grid; border-top: 1px solid var(--ink); }
+  .checks li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .checks p { font-size: 1.05rem; line-height: 1.6; }
   .detail-side { display: grid; gap: 16px; position: sticky; top: calc(var(--nav-h) + 24px); }
-  .side-card { padding: 28px; display: grid; gap: 14px; justify-items: start; background: var(--accent-soft); border-color: var(--accent-line); }
+  .side-card { padding: 28px; display: grid; gap: 14px; justify-items: start; background: var(--surface); border: 1.5px solid var(--ink); }
   .side-title { font-size: 1.15rem; letter-spacing: -0.02em; }
   .detail-side > .side-title { margin-top: 16px; }
   .rel { overflow: hidden; display: grid; transition: border-color .25s; }
@@ -100,6 +101,8 @@ const schema = [
   .rel .shot { border-radius: 0; padding: 18px 18px 0; }
   .rel .shot :global(img) { aspect-ratio: 16 / 8; object-fit: cover; object-position: top; }
   .rel:hover .shot :global(img) { transform: translateY(-4px); }
+  .check-n { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; color: var(--accent); }
+  .kind { font-size: 13px; }
   .rel-body { display: grid; gap: 4px; padding: 16px 18px 18px; }
   .reading { display: grid; gap: 12px; justify-items: start; }
   .others { padding-bottom: 24px; }

@@ -26,11 +26,10 @@ const schema = [
   <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Services' }]} title="Services" lede="From a rough AI-generated codebase to an app you can confidently put in front of customers." />
   <section class="section-tight">
     <div class="wrap">
-      <ol class="svc-list">
-        {services.map((s, i) => (
+      <ul class="svc-list">
+        {services.map((s) => (
           <li class="reveal">
             <a href={`/services/${s.slug}/`}>
-              <span class="n mono">0{i + 1}</span>
               <span class="body">
                 <h2>{s.name}</h2>
                 <p class="muted">{s.short}</p>
@@ -40,28 +39,27 @@ const schema = [
             </a>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
   <Contact />
 </Base>
 <style>
   .section-tight { padding-bottom: clamp(48px, 7vw, 96px); }
-  .svc-list { border-top: 1px solid var(--line-strong); }
+  .svc-list { border-top: 1.5px solid var(--ink); }
   .svc-list a {
-    display: grid; grid-template-columns: 64px 1fr 280px 48px; gap: 24px; align-items: center;
+    display: grid; grid-template-columns: 1fr 280px 48px; gap: 24px; align-items: center;
     padding: 32px 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease), background-color .3s;
   }
   .svc-list a:hover { padding-inline: 16px; background: var(--surface); }
-  .n { color: var(--accent); }
   .body { display: grid; gap: 6px; }
   .body h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
   .body p { max-width: 56ch; }
   .go { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line-strong); transition: background-color .25s, color .25s, border-color .25s; }
   .svc-list a:hover .go { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   @media (max-width: 900px) {
-    .svc-list a { grid-template-columns: 40px 1fr 48px; }
-    .svc-list .tags { grid-column: 2; grid-row: 2; }
-    .go { grid-column: 3; grid-row: 1; }
+    .svc-list a { grid-template-columns: 1fr 48px; }
+    .svc-list .tags { grid-column: 1; grid-row: 2; }
+    .go { grid-column: 2; grid-row: 1; }
   }
 </style>

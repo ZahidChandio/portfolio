@@ -94,7 +94,7 @@ p { text-wrap: pretty; }
 .link-arrow:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Small pieces */
-.tag { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px/1 var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: var(--surface); }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1 var(--sans); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: var(--surface); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .logo-mark { flex-shrink: 0; }
 .logo-mono {

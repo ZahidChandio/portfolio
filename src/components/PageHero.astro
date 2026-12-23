@@ -4,7 +4,7 @@ const { crumbs, title, lede } = Astro.props;
 ---
 <header class="page-hero">
   <div class="wrap">
-    <nav aria-label="Breadcrumb" class="crumbs mono">
+    <nav aria-label="Breadcrumb" class="crumbs">
       <ol>
         {crumbs.map((c) => (
           <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
@@ -20,7 +20,7 @@ const { crumbs, title, lede } = Astro.props;
   .page-hero { padding-block: clamp(48px, 7vw, 88px) clamp(40px, 5vw, 64px); }
   .page-hero .wrap { display: grid; gap: 20px; justify-items: start; }
   .page-hero h1 { max-width: 18ch; font-size: clamp(2.4rem, 5vw, 4rem); }
-  .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 14px; }
   .crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--line-strong); }
   .crumbs a { border-bottom: 1px solid var(--line-strong); }
   .crumbs a:hover { color: var(--ink); }
