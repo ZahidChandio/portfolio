@@ -1,7 +1,7 @@
 /* Design tokens. Light and dark follow the OS setting (light-dark()).
    Contrast (AA): --muted on --bg 6.4:1 light / 7.4:1 dark; --accent text 5.0:1 / 10.3:1. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark; /* TEMP: forced dark for a visual check, do not merge */
   --bg: light-dark(#f5f6f7, #0e0f11);
   --surface: light-dark(#fdfdfd, #15171a);
   --surface-2: light-dark(#eceef0, #1b1e22);
