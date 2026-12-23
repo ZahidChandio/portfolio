@@ -17,7 +17,8 @@ interface Props {
 const { title, description, schema = [], noindex = false, ogType = 'website' } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE).href;
-const og = `${SITE}/og.png`;
+// Bump ?v= when og.png changes, so LinkedIn, Slack and X fetch the new image instead of a cached one.
+const og = `${SITE}/og.png?v=2`;
 const nav = [
   { href: '/services/', label: 'Services' },
   { href: '/work/', label: 'Work' },
@@ -46,7 +47,7 @@ const jsonLd = schema.length ? JSON.stringify({ '@context': 'https://schema.org'
   <meta property="og:image" content={og} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Zahid Chandio. AI-built apps, taken to production." />
+  <meta property="og:image:alt" content="Zahid Chandio, full stack Next.js and Supabase developer. AI-built apps, taken to production." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -100,7 +101,7 @@ const jsonLd = schema.length ? JSON.stringify({ '@context': 'https://schema.org'
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <strong>Zahid Chandio</strong>
-        <span class="muted">Full-stack developer. AI-built apps, taken to production.</span>
+        <span class="muted">Full stack Next.js &amp; Supabase developer. AI-built apps, taken to production.</span>
       </div>
       <nav aria-label="Footer" class="footer-links">
         <a href="/services/">Services</a>

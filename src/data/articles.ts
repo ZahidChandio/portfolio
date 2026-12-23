@@ -273,4 +273,79 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: 'supabase-auth-redirect-localhost-production',
+    title: 'Supabase Auth Emails Redirect to Localhost? Fix It in Production | Zahid Chandio',
+    description:
+      'Why Supabase confirmation, magic link and reset emails send users to localhost, and how to fix the Site URL, redirect URLs and email templates.',
+    h1: 'Supabase auth emails redirect to localhost: how to fix it in production',
+    dek: 'The app works on your machine, then the first real user clicks a confirmation link and lands on localhost:3000. Here is why, and the four places to fix it.',
+    published: '2026-12-23T12:00:00+05:00',
+    updated: '2026-12-23T12:00:00+05:00',
+    readMins: 6,
+    keywords: ['Supabase', 'auth', 'redirect URL', 'Site URL', 'localhost', 'password reset', 'magic link', 'Vercel', 'Next.js'],
+    service: 'auth-security-roles',
+    sections: [
+      {
+        h: 'Why it happens',
+        p: [
+          'Every Supabase auth email (sign-up confirmation, magic link, password reset, email change) contains a link. Supabase builds that link from the URL your code asked for, but only if that URL is on the project\'s allow list. If it is missing or not allowed, Supabase falls back to the Site URL, and a new project\'s Site URL is http://localhost:3000.',
+          'So the bug is rarely in one place. It is usually a mix of a Site URL nobody changed, a redirect URL that was never added to the allow list, and code or email templates that still point at the wrong address. Apps built with Lovable, Bolt or v0 hit this often, because they were only ever tested in one environment.',
+        ],
+      },
+      {
+        h: '1. Set the Site URL to production',
+        p: [
+          'In the Supabase dashboard, open Authentication, then URL Configuration, and set the Site URL to your real domain, for example https://app.example.com. This is the fallback for every auth email, so it should be the address you want users to land on when nothing more specific applies.',
+          'If you run Supabase locally or self-hosted, the same setting lives in the project config file rather than the dashboard.',
+        ],
+      },
+      {
+        h: '2. Add every real redirect to the allow list',
+        p: [
+          'Under Redirect URLs, list each address your code may send users back to. Supabase supports wildcards: * matches within one path segment, ** matches across segments. Supabase recommends ** for local development and preview deployments, and exact paths for production.',
+        ],
+        code: {
+          lang: 'text',
+          text: 'https://app.example.com\nhttps://app.example.com/auth/callback\nhttp://localhost:3000/**\nhttps://*-your-team.vercel.app/**',
+        },
+      },
+      {
+        h: '3. Pass the redirect from your code',
+        p: [
+          'Without an explicit redirect, Supabase guesses, and a server-side request usually has nothing to guess from, so it uses the Site URL. Pass the address every time: emailRedirectTo when signing up, redirectTo for password resets, magic links and OAuth.',
+          'Build that address from an environment variable rather than hard-coding it, so production, previews and localhost each send users back to themselves.',
+        ],
+        code: {
+          lang: 'ts',
+          text: 'const siteUrl =\n  process.env.NEXT_PUBLIC_SITE_URL ??\n  (process.env.NEXT_PUBLIC_VERCEL_URL\n    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`\n    : \'http://localhost:3000\');\n\nawait supabase.auth.signUp({\n  email,\n  password,\n  options: { emailRedirectTo: siteUrl },\n});\n\nawait supabase.auth.resetPasswordForEmail(email, {\n  redirectTo: siteUrl,\n});\n\nawait supabase.auth.signInWithOAuth({\n  provider: \'google\',\n  options: { redirectTo: `${siteUrl}/auth/callback` },\n});',
+        },
+      },
+      {
+        h: '4. Make the email templates use the redirect',
+        p: [
+          'Custom email templates often hard-code {{ .SiteURL }}, which ignores the redirect you passed. When you pass a redirect from code, use {{ .RedirectTo }} in the template instead. With the server-side flow in Next.js, the link goes to a confirm route in your app that verifies the token and signs the user in. Each template (confirm signup, magic link, reset password) needs the change, and the reset template can send users straight to the page where they choose a new password.',
+        ],
+        code: {
+          lang: 'html',
+          text: '<!-- Confirm signup -->\n<a href="{{ .RedirectTo }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">\n  Confirm your email\n</a>\n\n<!-- Reset password -->\n<a href="{{ .RedirectTo }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/account/update-password">\n  Choose a new password\n</a>',
+        },
+      },
+      {
+        h: 'Check the route the link lands on',
+        list: [
+          'The confirm route exists in production, verifies the token, and redirects to a page that needs a signed-in user. A 404 here looks like an auth bug but is a routing bug.',
+          'Password reset lands on a page that lets the user set a new password, not on the home page.',
+          'Failed links are handled. Supabase still redirects on errors and puts error_code and error_description in the URL, so show a clear message and a way to request a new link.',
+          'OAuth providers (Google, GitHub) have their own callback settings in their consoles, which need the production domain as well.',
+        ],
+      },
+      {
+        h: 'Test it like a new user',
+        p: [
+          'Use a fresh email address on the production domain and go through sign-up, confirmation, sign-out, magic link and password reset, opening each email on a different device from the one you signed up on. Then repeat on a Vercel preview URL. If any link mentions localhost or lands on a 404, one of the four places above still needs fixing.',
+        ],
+      },
+    ],
+  },
 ];

@@ -27,8 +27,8 @@ and rank for "Zahid Chandio" plus the service keywords. Judge every change by th
   compliance claims (no HIPAA/SOC 2/GDPR claims).
 - Testimonials are verbatim Upwork reviews. Trimming is allowed (mark with `…`),
   rewording is not. Attribute by project and date, never invent a client name.
-- Profile stats (checked 2026-12-07): 100% Job Success, Top Rated Plus, 47 jobs,
-  $80K+ earned, 37 reviews. Re-check on Upwork before changing them.
+- Profile stats (checked 2026-12-23): 100% Job Success, Top Rated Plus, 47 jobs,
+  $80K+ earned, 38 reviews. Re-check on Upwork before changing them.
 - Contact paths are email (`zahid@zahidchandio.com`) and the Upwork profile only.
   No Cal.com, Calendly or form links (Upwork off-platform risk).
 
