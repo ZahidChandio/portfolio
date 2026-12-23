@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
   const lines = [
     '# Zahid Chandio',
     '',
-    `> Freelance full-stack developer (Next.js, React, TypeScript, Supabase, Stripe) based in Karachi, Pakistan (UTC+5), working with founders and teams worldwide. Specialises in taking AI-built prototypes (Lovable, Bolt, v0, Cursor, Claude) and SaaS MVPs to production: Supabase auth and row-level security, roles and RBAC, Stripe payments, API and CRM integrations. Top Rated Plus on Upwork: ${statLine}.`,
+    `> Full stack Next.js and Supabase developer (React, TypeScript, Stripe, Node.js, plus React Native and Flutter for mobile) based in Karachi, Pakistan (UTC+5), working with founders and teams worldwide. Specialises in taking AI-built prototypes (Lovable, Bolt, v0, Cursor, Claude) and SaaS MVPs to production: Supabase auth and row-level security, roles and RBAC, Stripe payments, API and CRM integrations. Top Rated Plus on Upwork: ${statLine}.`,
     '',
     `Hire or contact: email ${EMAIL} or Upwork ${UPWORK}. Typical engagement: a short brief, then a suggested approach and timeline, then milestone-based delivery with written updates and documentation.`,
     '',

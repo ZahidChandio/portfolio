@@ -26,16 +26,16 @@ const prodStack = ['Next.js', 'Supabase', 'Stripe', 'Vercel'];
 const schema = [
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Zahid Chandio', inLanguage: 'en' },
   {
-    '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Zahid Chandio, Full-Stack Developer',
+    '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Zahid Chandio, Full Stack Next.js & Supabase Developer',
     dateModified: LAST_MODIFIED, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` },
   },
   {
-    '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio', jobTitle: 'Full-Stack Developer',
-    description: 'Full-stack developer who takes AI-built prototypes and SaaS MVPs to production with Next.js, React, Supabase and Stripe. Top Rated Plus on Upwork.',
+    '@type': 'Person', '@id': `${SITE}/#person`, name: 'Zahid Chandio', jobTitle: 'Full Stack Next.js & Supabase Developer',
+    description: 'Full stack Next.js and Supabase developer who takes AI-built prototypes and SaaS MVPs to production with React, Stripe and secure auth, and builds mobile apps with React Native and Flutter. Top Rated Plus on Upwork.',
     url: `${SITE}/`, image: `${SITE}/profile.jpg`, email: `mailto:${EMAIL}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Sciences and Technology (NUST)' },
-    knowsAbout: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Stripe', 'Node.js', 'NestJS', 'SaaS development', 'Row-level security'],
+    knowsAbout: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Stripe', 'Node.js', 'NestJS', 'REST APIs', 'React Native', 'Flutter', 'SaaS development', 'Row-level security'],
     knowsLanguage: ['en', 'ur'],
     sameAs: [GITHUB, LINKEDIN.replace(/\/$/, ''), UPWORK],
   },
@@ -43,8 +43,8 @@ const schema = [
 ---
 <Base
   noindex={noindex}
-  title="Zahid Chandio | Full-Stack Developer for Next.js, Supabase & Stripe"
-  description="Zahid Chandio is a full-stack developer who takes AI-built prototypes (Lovable, Bolt, v0, Cursor, Claude) to production with Next.js, React, Supabase and Stripe."
+  title="Zahid Chandio | Full Stack Next.js & Supabase Developer"
+  description="Full stack Next.js and Supabase developer. I take AI-built apps from Lovable, Bolt, v0 and Cursor to production with secure auth, Stripe payments and clean code."
   schema={schema}
 >
   <!-- Hero -->
@@ -52,9 +52,10 @@ const schema = [
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="status rise" style="--i:0"><span class="live" aria-hidden="true"></span> Available for new projects</p>
-        <h1 class="rise" style="--i:1">AI-built apps, taken to <span class="accent">production.</span></h1>
+        <h1 class="rise" style="--i:1">Full stack <span class="accent">Next.js &amp; Supabase</span> developer</h1>
+        <p class="tagline rise" style="--i:2">AI-built apps, taken to production.</p>
         <p class="lede rise" style="--i:2">
-          I’m Zahid Chandio, a full-stack developer. You built the prototype with Lovable, Bolt, v0 or Cursor. I make it ready for real users and real money.
+          I’m Zahid Chandio. You built the prototype with Lovable, Bolt, v0 or Cursor. I make it ready for real users and real money.
         </p>
         <div class="hero-cta rise" style="--i:3">
           <a class="btn btn-primary" href="#contact">Start a project <Icon name="arrow-right" /></a>
@@ -216,7 +217,7 @@ const schema = [
       <div class="about-copy">
         <h2 id="about-title">Experience and education</h2>
         <p class="lede">
-          I studied software engineering at NUST and have spent the years since building SaaS products, client portals and integrations. These days most of my work is taking apps people started with AI tools and making them safe to put in front of customers.
+          I have spent six years building REST APIs and web apps, studied software engineering at NUST, and for the last year have also shipped mobile apps with React Native and Flutter. These days most of my work is taking apps people started with AI tools and making them safe to put in front of customers.
         </p>
         <div class="about-block">
           <h3 class="mono muted">Education</h3>
@@ -237,7 +238,7 @@ const schema = [
           <li class="reveal">
             <p class="mono muted when">{e.when}</p>
             <div>
-              <h3>{e.role} <span class="at">at {e.org}</span></h3>
+              <h3>{e.role} <span class="at">{e.prep ?? 'at'} {e.org}</span></h3>
               <p class="muted">
                 {e.href ? <>Chart fixes shipped in <a href={e.href} target="_blank" rel="noopener" class="inline-link">ApexCharts v5.4.0</a>, the JavaScript charting library.</> : e.text}
               </p>
@@ -275,7 +276,8 @@ const schema = [
   .hero { padding-block: clamp(48px, 8vw, 96px) clamp(56px, 7vw, 88px); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
   .hero-copy { display: grid; gap: 24px; justify-items: start; }
-  .hero h1 { max-width: 13ch; }
+  .hero h1 { max-width: 16ch; }
+  .tagline { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; margin-top: -8px; }
   .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
   .status { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mono); color: var(--accent); padding: 8px 14px 8px 12px; border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 999px; }
   .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }

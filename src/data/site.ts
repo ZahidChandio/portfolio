@@ -10,8 +10,13 @@ import fullframe from '../assets/work/fullframe.jpg';
 
 export const SITE = 'https://www.zahidchandio.com';
 
-/** Build time as a full ISO 8601 date-time (UTC). Google's ProfilePage rich result rejects date-only values. */
-export const LAST_MODIFIED = new Date().toISOString();
+/**
+ * When the site's copy last changed, as a full ISO 8601 date-time (Google's ProfilePage rich
+ * result rejects date-only values). Bump this by hand when you change copy in this file.
+ * It feeds the sitemap's <lastmod> and the home page's dateModified. Build time was used before,
+ * which told Google every page changed on every deploy, so it learned to ignore the dates.
+ */
+export const LAST_MODIFIED = '2026-12-23T12:00:00+05:00';
 export const EMAIL = 'zahid@zahidchandio.com';
 export const UPWORK = 'https://www.upwork.com/freelancers/~01db8e44a9898f2c71';
 export const GITHUB = 'https://github.com/ZahidChandio';
@@ -190,13 +195,14 @@ export const caseStudies: Project[] = [
       'Omnichannel campaigns: email, SMS and WhatsApp via Twilio',
       'CSV import pipelines, role-based access and analytics dashboards',
       'Playwright end-to-end tests, localised in 8 languages',
+      'React Native and Flutter mobile apps',
     ],
     facts: [
       { value: '4,000+', label: 'commits' },
       { value: '8', label: 'languages' },
       { value: '2024', label: 'core team since' },
     ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Prisma', 'MongoDB', 'BigQuery', 'Twilio', 'AWS Lambda', 'Google Cloud', 'Tailwind CSS'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Prisma', 'MongoDB', 'BigQuery', 'Twilio', 'AWS Lambda', 'Google Cloud', 'Tailwind CSS', 'React Native', 'Flutter'],
     image: optikpi,
     imageAlt: 'OptiKPI engagement dashboard showing send-outs, delivery and engagement by channel',
   },
@@ -372,16 +378,16 @@ export const testimonials = [
 ];
 
 export const stackGroups = [
-  { name: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack'] },
+  { name: 'Frontend and mobile', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack', 'React Native', 'Flutter'] },
   { name: 'Backend and data', items: ['Supabase', 'PostgreSQL', 'Node.js', 'NestJS', 'MongoDB', 'BigQuery'] },
   { name: 'Payments and APIs', items: ['Stripe', 'Twilio', 'Pipedrive', 'NexHealth', 'Microsoft Graph'] },
   { name: 'Cloud and AI tooling', items: ['Vercel', 'Google Cloud', 'Docker', 'Claude', 'Cursor', 'v0'] },
 ];
 
-export const experience = [
-  { when: 'Now', role: 'Full-stack developer', org: 'Upwork', text: 'Top Rated Plus, 100% Job Success. SaaS, portals and AI-built apps taken to production.' },
-  { when: '2024 to now', role: 'Senior full-stack developer', org: 'OptiKPI', text: 'Core developer on a marketing automation SaaS built with Next.js and TypeScript.' },
+export const experience: { when: string; role: string; org: string; prep?: string; text: string; href?: string }[] = [
+  { when: 'Now', role: 'Freelance full-stack developer', org: 'Upwork', prep: 'on', text: 'Top Rated Plus, 100% Job Success. SaaS, portals, mobile apps and AI-built apps taken to production.' },
   { when: '2026', role: 'Open-source contributor', org: 'ApexCharts', text: 'Chart fixes shipped in ApexCharts v5.4.0, the JavaScript charting library.', href: 'https://github.com/apexcharts/apexcharts.js/releases' },
+  { when: '2024 to now', role: 'Senior full-stack developer', org: 'OptiKPI', text: 'Core developer on a marketing automation SaaS built with Next.js and TypeScript, plus its React Native and Flutter apps.' },
   { when: '2023', role: 'Frontend developer', org: 'Fullframe', text: 'Built the React frontend for a platform serving film and TV professionals.' },
   { when: 'Earlier', role: 'Backend developer', org: 'Teknovation.io', text: 'Backend web development and APIs.' },
 ];
