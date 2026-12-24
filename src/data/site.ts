@@ -52,7 +52,7 @@ export const services: Service[] = [
     name: 'Prototype to production',
     title: 'Prototype to Production: Next.js Developer | Zahid Chandio',
     description:
-      'Zahid Chandio audits and hardens apps built with Lovable, Bolt, v0, Replit or Cursor, fixing the fragile parts and shipping them properly with Next.js and Supabase.',
+      'I audit and harden apps built with Lovable, Bolt, v0, Replit or Cursor, fix the fragile parts and ship them properly with Next.js and Supabase.',
     short:
       'Audit and harden apps built with Lovable, Bolt, v0, Replit or Cursor. Fix the fragile parts, untangle the code and ship it properly.',
     lede: 'You built the prototype with an AI tool. I make it ready for real users and real money.',
@@ -159,7 +159,7 @@ export const services: Service[] = [
   {
     slug: 'mobile-apps-react-native-flutter',
     name: 'Mobile apps',
-    title: 'Mobile App Development: React Native & Flutter | Zahid Chandio',
+    title: 'React Native & Flutter App Development | Zahid Chandio',
     description:
       'iOS and Android apps with React Native and Flutter by Zahid Chandio: from scratch or from an AI-built prototype, through subscriptions and App Store review.',
     short: 'iOS and Android apps with React Native and Flutter, from first build through subscriptions and App Store review.',
@@ -197,7 +197,7 @@ export const caseStudies: Project[] = [
   {
     slug: 'optikpi-marketing-automation',
     name: 'OptiKPI',
-    title: 'OptiKPI: Multi-Brand Customer Engagement Platform | Zahid Chandio',
+    title: 'OptiKPI: Customer Engagement Platform | Zahid Chandio',
     description:
       'OptiKPI marketing automation SaaS. Zahid Chandio, core full-stack developer since 2024 with 4,000+ commits: workflow builder, segmentation, omnichannel campaigns.',
     h1: 'OptiKPI, a customer engagement platform used by multiple brands',
@@ -261,7 +261,7 @@ export const caseStudies: Project[] = [
   {
     slug: 'gemstone-order-app',
     name: 'Gemstone order app',
-    title: 'Gemstone Wholesaler Order App: React & Supabase | Zahid Chandio',
+    title: 'Gemstone Order App: React & Supabase | Zahid Chandio',
     description:
       'A bilingual order app by Zahid Chandio that replaced a gemstone wholesaler’s paper order form: QR scanning, signatures, PDF invoices and two-way Pipedrive sync.',
     h1: 'Gemstone wholesaler order app',
@@ -293,7 +293,7 @@ export const caseStudies: Project[] = [
   {
     slug: 'neyla-mobile-app',
     name: 'Neyla mobile app',
-    title: 'Neyla: React Native Companion App for iOS & Android | Zahid Chandio',
+    title: 'Neyla: React Native App for iOS & Android | Zahid Chandio',
     description:
       'Neyla, a React Native companion app for books on iOS and Android. Zahid Chandio designed its architecture, built it and took it through App Store review.',
     h1: 'Neyla, a companion app for books on iOS and Android',
@@ -327,7 +327,7 @@ export const caseStudies: Project[] = [
     name: 'Patient scheduling platform',
     title: 'Patient Scheduling Platform: Healthcare SaaS | Zahid Chandio',
     description:
-      'A multi-tenant patient scheduling platform by Zahid Chandio: online booking for dental and medical practices on the NexHealth EHR/PMS API, with Stripe card-on-file and reminders.',
+      'Multi-tenant patient scheduling: online booking for dental and medical practices on the NexHealth EHR/PMS API, with Stripe card-on-file and reminders.',
     h1: 'Multi-tenant patient scheduling platform',
     industry: 'Healthcare SaaS',
     role: 'Full-stack developer, built and maintains it',

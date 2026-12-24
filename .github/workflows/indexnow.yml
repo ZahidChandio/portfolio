@@ -1,0 +1,42 @@
+# Tells Bing (and other IndexNow search engines: Yandex, Seznam, Naver) about the site's pages
+# after each production deploy, so new and updated pages are picked up in hours, not weeks.
+# Google does not use IndexNow; it reads the sitemap submitted in Search Console.
+# The key file public/67ba66deaa80a2edcfa2e24c00bad1ed.txt proves the site owns this key. Never rename or delete it.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HOST: www.zahidchandio.com
+      KEY: 67ba66deaa80a2edcfa2e24c00bad1ed
+    steps:
+      - name: Wait for Vercel to deploy
+        run: |
+          # Vercel deploys main on push. Wait until the live site serves the key file, then a little longer.
+          for i in $(seq 1 30); do
+            if curl -fsS "https://$HOST/$KEY.txt" | grep -qx "$KEY"; then break; fi
+            sleep 20
+          done
+          sleep 60
+      - name: Submit sitemap URLs
+        run: |
+          urls=$(curl -fsS "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's#</loc>##')
+          body=$(jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEY.txt" \
+            --argjson urls "$(printf '%s\n' $urls | jq -R . | jq -s .)" \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: $urls}')
+          echo "Submitting $(echo "$body" | jq '.urlList | length') URLs"
+          code=$(curl -sS -o /dev/stderr -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$body")
+          echo "IndexNow responded $code"
+          # 200 and 202 mean accepted. Anything else is reported but does not fail the deploy.
+          case "$code" in 200|202) ;; *) echo "::warning::IndexNow returned $code" ;; esac
