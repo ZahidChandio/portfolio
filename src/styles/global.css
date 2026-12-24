@@ -121,3 +121,10 @@ p { text-wrap: pretty; }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(28px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* Reduced motion: hover and focus changes still happen, but without movement over time. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.logo-dot { width: var(--s); height: var(--s); flex-shrink: 0; display: inline-grid; place-items: center; }
+.logo-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }

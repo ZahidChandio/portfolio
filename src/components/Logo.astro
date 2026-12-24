@@ -7,14 +7,18 @@ const slugs: Record<string, string> = {
   PostgreSQL: 'postgresql', 'Node.js': 'nodedotjs', NestJS: 'nestjs', MongoDB: 'mongodb',
   BigQuery: 'googlebigquery', Stripe: 'stripe', Vercel: 'vercel', 'Google Cloud': 'googlecloud',
   Docker: 'docker', Claude: 'claude', 'Claude Code': 'claude', Cursor: 'cursor', v0: 'v0',
-  'React Native': 'react', Flutter: 'flutter',
+  'React Native': 'react', Flutter: 'flutter', iOS: 'apple', Android: 'android', Vite: 'vite',
   Replit: 'replit', Upwork: 'upwork', GitHub: 'github', Prisma: 'prisma', Jest: 'jest', Django: 'django',
 };
 interface Props { name: string; size?: number }
 const { name, size = 18 } = Astro.props;
+// Features rather than brands get a plain dot, not a letter tile.
+const generic = new Set(['In-app subscriptions']);
 const key = slugs[name];
 const icon = key ? (si as Record<string, { path: string }>)['si' + key[0].toUpperCase() + key.slice(1)] : undefined;
 ---
 {icon
   ? <svg class="logo-mark" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icon.path} /></svg>
-  : <span class="logo-mono" style={`--s:${size}px`} aria-hidden="true">{name[0]}</span>}
+  : generic.has(name)
+    ? <span class="logo-dot" style={`--s:${size}px`} aria-hidden="true"></span>
+    : <span class="logo-mono" style={`--s:${size}px`} aria-hidden="true">{name[0]}</span>}

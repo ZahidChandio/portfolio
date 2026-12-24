@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
+// Preload the Latin Geist file: the h1 is the largest paint, so its font should not wait for the CSS.
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
@@ -33,6 +35,7 @@ const jsonLd = schema.length ? JSON.stringify({ '@context': 'https://schema.org'
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
